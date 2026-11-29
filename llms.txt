@@ -1,36 +1,32 @@
 # Le Guide du Padel
 
-> Média éditorial indépendant en français sur le padel : règles, matériel, tactique et échauffement. Guides pratiques, sources citées, liens affiliés Amazon signalés.
+Guides francophones pour préparer une première partie de padel.
 
+## Règles et tactique
 
-## Règles
-
-- [Règles du padel : guide simple et complet](https://leguidedupadel.fr/regles-padel): terrain, service, rebonds, parois, comptage des points et fautes
-- [Comptage des points au padel : jeux, sets et point en or](https://leguidedupadel.fr/comptage-points-padel): 15-30-40, avantage, point en or, Star Point, tie-break et super tie-break (règlement FIP 2026)
-- [Le service au padel : règles, fautes et conseils](https://leguidedupadel.fr/service-padel): placement, geste, fautes, let, ordre de service et retour (règlement FIP 2026)
-- [Padel ou tennis : les différences entre les deux sports](https://leguidedupadel.fr/padel-ou-tennis): terrain, raquette, service, parois et comptage (règlements FIP et ITF)
+- [Les règles du padel pour votre premier match](https://leguidedupadel.fr/regles-padel) — Où servir, quand laisser rebondir la balle et comment jouer avec les vitres dès le premier échange.
+- [Compter les points au padel](https://leguidedupadel.fr/comptage-points-padel) — Suivez votre match avec le compteur et retrouvez la règle à 40 partout, au tie-break ou au changement de côté.
+- [Réussir son service au padel](https://leguidedupadel.fr/service-padel) — Placez vos pieds, choisissez un carré et tranchez les cas où la balle touche le filet, la vitre ou le grillage.
+- [Se placer à deux au filet](https://leguidedupadel.fr/tactique-filet) — Quand avancer, dans quel sens coulisser et comment couvrir le milieu lorsqu’un partenaire s’écarte.
+- [Du tennis au padel, qu’est-ce qui change ?](https://leguidedupadel.fr/padel-ou-tennis) — Deux terrains dessinés à la même échelle, puis les réflexes à ajuster au service, à la vitre et en double.
+- [Les coups de padel à travailler en premier](https://leguidedupadel.fr/techniques-padel) — Choisissez un coup d’après la balle que vous recevez et essayez un exercice à deux ou à quatre.
 
 ## Matériel
 
-- [Raquette de padel débutant : guide pour bien choisir](https://leguidedupadel.fr/raquette-debutant): 
-- [Chaussures de padel : guide pour bien choisir](https://leguidedupadel.fr/chaussures-padel): 
-- [Balles de padel : choisir, conserver et changer](https://leguidedupadel.fr/balles-padel): 
-- [Raquette de padel : ronde, goutte d’eau ou diamant ?](https://leguidedupadel.fr/formes-raquette-padel): sweet spot, équilibre et choix de la forme selon le niveau
-- [Que mettre dans son sac de padel quand on débute](https://leguidedupadel.fr/sac-padel-debutant): checklist de l’indispensable, du confort et de la récupération
+- [Choisir sa première raquette de padel](https://leguidedupadel.fr/raquette-debutant) — Comparez deux modèles, leur poids et leur équilibre, puis départagez-les avec trois gestes simples sur la piste.
+- [Le sac de votre premier match](https://leguidedupadel.fr/sac-padel-debutant) — Cochez ce que vous emportez, vérifiez ce que prête le club et imprimez votre liste avant de partir.
+- [Raquette ronde, goutte d’eau ou diamant ?](https://leguidedupadel.fr/formes-raquette-padel) — Comparez les silhouettes et découvrez comment le poids et la répartition des masses changent la prise en main.
+- [Choisir et conserver ses balles de padel](https://leguidedupadel.fr/balles-padel) — Distinguez deux tubes qui se ressemblent et repérez le moment où le rebond ou le feutre change le jeu.
+- [Choisir des chaussures pour le padel](https://leguidedupadel.fr/chaussures-padel) — Essayez l’ajustement, identifiez la surface de jeu et comparez deux modèles à partir de leurs fiches fabricant.
 
-## Jouer et progresser
+## Santé et préparation
 
-- [Techniques de padel : coups essentiels, vitre et progression](https://leguidedupadel.fr/techniques-padel): 
-- [Tactique au filet au padel : placement et conseils](https://leguidedupadel.fr/tactique-filet): 
+- [Dix minutes pour s’échauffer au padel](https://leguidedupadel.fr/echauffement-padel) — De la marche aux premières volées, une routine progressive à adapter à votre séance et à vos sensations.
+- [Raquette de padel et douleur au coude](https://leguidedupadel.fr/raquette-tendinite) — Des repères pour examiner la prise en main, adapter la séance et savoir quand demander un avis médical.
 
-## Santé
+## Édition
 
-- [Échauffement padel : routine progressive en 10 minutes](https://leguidedupadel.fr/echauffement-padel): 
-- [Raquette de padel et tendinite : bien choisir](https://leguidedupadel.fr/raquette-tendinite): 
-
-## Informations
-
-- [À propos](https://leguidedupadel.fr/a-propos): qui édite le site et comment il fonctionne
+- [À propos du Guide du Padel](https://leguidedupadel.fr/a-propos)
+- [Contacter la rédaction](https://leguidedupadel.fr/contact)
 - [Mentions légales](https://leguidedupadel.fr/mentions-legales)
 - [Politique de confidentialité](https://leguidedupadel.fr/confidentialite)
-- [Contact](https://leguidedupadel.fr/contact)

@@ -19,3 +19,18 @@
 @media(max-width:570px){.wrap{width:calc(100% - 32px)}.wordmark img{width:39px;height:39px}.hero{display:flex;flex-direction:column;margin-top:13px}.hero-copy{width:100%;padding:27px 22px 25px}.hero h1{font-size:clamp(2.75rem,10.2vw,3.65rem)}.hero-copy>p:not(.eyebrow){margin-top:13px}.eyebrow{margin-bottom:12px}.hero-actions{gap:13px 16px;margin-top:19px}.hero-img img{aspect-ratio:1.95/1;max-height:245px;object-position:center 47%}.cards{gap:24px 13px}.card h3{font-size:1.24rem}.card p{font-size:.86rem}.card .category{font-size:.62rem}.filters{gap:6px}.filters button{padding:7px 11px;font-size:.74rem}.section-head{align-items:end;margin-bottom:16px}.article-head{grid-template-columns:1fr;padding:27px 0;gap:19px}.article-head img{max-height:205px;object-fit:cover}.article-head h1,.simple h1{font-size:clamp(2.2rem,8.7vw,3rem)}.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}.prose th,.prose td{padding:.52em .44em}}
 @media(max-width:355px){.cards{grid-template-columns:1fr}.hero-actions{align-items:flex-start;flex-direction:column}.section-head{flex-wrap:wrap}.footer-grid{grid-template-columns:1fr}}
 @media print{body{background:white;color:black}.site-header,.site-footer,.toc,.related,.hero-actions,.filters,.bag-actions,button,.skip{display:none!important}.wrap,.simple{width:100%;max-width:none}.article-layout,.article-head{display:block}.article-head img{display:none}.tool-box{break-inside:avoid}.prose a{color:inherit}h2,h3{break-after:avoid}body:has([data-bag]) .article-body>:not([data-bag]),body:has([data-bag]) .article-head,body:has([data-bag]) .crumb{display:none}}
+.step { grid-template-columns: minmax(0, 1fr) auto }
+.step > span[aria-hidden] { color: var(--link); font-size: 1.3rem }
+.jump-action { margin-top: 16px }
+.hero .plain-link { text-underline-offset: .25em }
+.prose caption { text-align: left; font-weight: 650; margin-bottom: .5em; color: var(--sub) }
+.article-body > .lgp-score:first-child h2, .article-body > .tool-box:first-child h2 { margin-top: 0 }
+@media (max-width: 570px) {
+  .prose code { overflow-wrap: anywhere }
+  .article-head:has(.jump-action) img { max-height: 160px; object-fit: contain; background: var(--panel) }
+}
+@media print {
+  body:has([data-bag]) .simple, body:has([data-bag]) .site-footer { display: none }
+  .tool-box { border-color: #aaa }
+  .bag-label { break-inside: avoid; color: #111 }
+}
