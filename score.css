@@ -1,0 +1,85 @@
+.lgp-score {
+  --score-court: #153b38;
+  --score-white: #fffef5;
+  --score-lime: #d1f263;
+  --score-side: #dbe8da;
+  --score-text: var(--ink, #112f3d);
+  --score-border: var(--line, #cbd5cc);
+  --score-sheet: var(--surface, #fffef8);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 0 2.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--score-border);
+  border-radius: .65rem;
+  color: var(--score-text);
+  background: var(--score-sheet);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.lgp-score *, .lgp-score *::before, .lgp-score *::after { box-sizing: border-box }
+.lgp-score [hidden] { display: none !important }
+.lgp-score h2 { margin: 0 0 .65rem; color: inherit }
+.lgp-score .score-intro { margin: .5rem 0 1.25rem; max-width: 58ch }
+.lgp-score .score-settings { display: flex; align-items: center; gap: .65rem 1rem; flex-wrap: wrap }
+.lgp-score label, .lgp-score .score-phase { font-weight: 700 }
+.lgp-score select {
+  color: var(--score-text);
+  background-color: var(--score-sheet);
+  border: 1px solid currentColor;
+  border-radius: .28rem;
+  padding: .45rem .65rem;
+  min-height: 44px;
+  max-width: 100%;
+  font: inherit;
+}
+.lgp-score .score-rule, .lgp-score .score-storage {
+  margin: .4rem 0 1rem;
+  font-size: .87rem;
+  line-height: 1.48;
+  color: var(--sub, #445b5c);
+}
+.lgp-score .score-phase { margin: .8rem 0 .45rem; font-size: .95rem }
+.lgp-score .score-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; overflow: hidden; border-radius: .45rem }
+.lgp-score .score-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(.7rem, 2.8vw, 1.35rem);
+  background: var(--score-court);
+  color: var(--score-white);
+}
+.lgp-score .score-team { font-weight: 700; line-height: 1.2 }
+.lgp-score .score-reading { display: flex; gap: .1rem .45rem; align-items: baseline; flex-wrap: wrap; line-height: 1.2; margin-block: .4rem }
+.lgp-score .score-reading strong { color: var(--score-lime); font-weight: 750; font-size: clamp(2.3rem, 6vw, 3.6rem); line-height: .96; font-variant-numeric: tabular-nums }
+.lgp-score .score-reading span, .lgp-score .score-detail { font-size: .8rem; color: var(--score-side) }
+.lgp-score .score-detail { margin-bottom: 1rem; line-height: 1.32; font-variant-numeric: tabular-nums }
+.lgp-score button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .55rem .9rem;
+  border-radius: 1.5rem;
+  border: 1px solid transparent;
+  font: 650 .86rem/1.24 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.lgp-score .score-add { background: var(--score-lime); color: #17312d }
+.lgp-score .score-pair .score-add { margin-top: auto }
+.lgp-score .score-secondary { border-color: var(--score-border); color: var(--score-text); background: var(--score-sheet) }
+.lgp-score button:not(:disabled):hover { text-decoration: underline; text-underline-offset: .19em }
+.lgp-score :is(button,select):disabled { opacity: .55; cursor: default }
+.lgp-score :is(button,select):focus-visible { outline: 3px solid var(--focus, #be570e); outline-offset: 3px }
+.lgp-score .score-pair button:focus-visible { outline-color: white }
+.lgp-score .score-caption, .lgp-score .score-history { margin: .75rem 0; font-weight: 600; font-size: .93rem; line-height: 1.45 }
+.lgp-score .score-actions { display: flex; align-items: stretch; flex-wrap: wrap; gap: .5rem; margin-top: .9rem }
+.lgp-score .score-confirm { padding: .8rem 1rem 1rem; border: 1px solid var(--score-border); border-radius: .35rem; margin-top: 1rem }
+.lgp-score .score-confirm p { margin: 0 }
+.lgp-score .score-storage { margin: 1rem 0 0 }
+.lgp-score .score-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); border: 0 }
+@media print {
+  .lgp-score button, .lgp-score .score-storage, .lgp-score .score-confirm { display: none !important }
+  .lgp-score .score-pair { border: 1px solid black; background: white; color: black }
+  .lgp-score .score-reading strong, .lgp-score .score-reading span, .lgp-score .score-detail { color: black }
+}
