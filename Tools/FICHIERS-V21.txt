@@ -1,0 +1,15 @@
+Fichiers nouveaux / modifiés entre la v20 et la v21 (aucun nouveau fichier de site : uniquement des pages HTML et le sitemap).
+
+MODIFIÉ   Tools/PISTES-AMELIORATION.md
+MODIFIÉ   balles-padel.html
+MODIFIÉ   chaussures-padel.html
+MODIFIÉ   echauffement-padel.html
+MODIFIÉ   padel-ou-tennis.html
+MODIFIÉ   raquette-debutant.html
+MODIFIÉ   sac-padel-debutant.html
+MODIFIÉ   service-padel.html
+MODIFIÉ   sitemap.xml
+MODIFIÉ   tactique-filet.html
+MODIFIÉ   techniques-padel.html
+NOUVEAU   Tools/CHANGELOG-V21.md
+NOUVEAU   Tools/FICHIERS-V20.txt
