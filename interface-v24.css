@@ -1,21 +1,21 @@
 :root {
-  --edition-night: #103431;
-  --edition-cream: #f8f7ed;
+  --edition-night: #041e46;
+  --edition-cream: #ffffff;
   --edition-citron: #d1f35d;
-  --edition-pale: #e2eedc;
+  --edition-pale: #d7e9f8;
   --edition-gutter: clamp(18px, 4.5vw, 64px);
   --edition-width: 1260px;
   --lgp-w: var(--edition-width);
   --lgp-head: 76px;
   --lgp-bg: var(--edition-cream);
-  --lgp-surface: #fffef6;
-  --lgp-surface-2: #e8ecdc;
-  --lgp-line: #c9d2c1;
-  --lgp-text: #163730;
-  --lgp-muted: #485b50;
-  --lgp-link: #245e4a;
+  --lgp-surface: #f6faff;
+  --lgp-surface-2: #ecf7fb;
+  --lgp-line: #d8e1eb;
+  --lgp-text: #041e46;
+  --lgp-muted: #425b74;
+  --lgp-link: #005786;
   --lgp-focus: #8c400c;
-  --lgp-blue: #246040;
+  --lgp-blue: #006798;
   --lgp-navy: var(--edition-night);
   --lgp-lime: var(--edition-citron);
   --color-bg: var(--lgp-bg);
@@ -25,13 +25,14 @@
   --color-border: var(--lgp-line);
 }
 html[data-theme="dark"], body.dark-mode {
-  --lgp-bg: #112520;
-  --lgp-surface: #192f28;
-  --lgp-surface-2: #223c32;
-  --lgp-line: #4b6355;
-  --lgp-text: #f3f3e4;
-  --lgp-muted: #bdcebe;
-  --lgp-link: #c6e997;
+  --edition-night: #041830;
+  --lgp-bg: #091f38;
+  --lgp-surface: #102a46;
+  --lgp-surface-2: #142f48;
+  --lgp-line: #37546c;
+  --lgp-text: #f6fbff;
+  --lgp-muted: #c4d6e4;
+  --lgp-link: #97eaff;
   --lgp-focus: var(--edition-citron);
   --color-bg: var(--lgp-bg);
   --color-text: var(--lgp-text);
@@ -278,7 +279,7 @@ html[data-theme="dark"] .lgp-header .lgp-nav a:is(:first-child,[aria-current],:h
 .lgp-trust :is(.lgp-sec-sub,.lgp-trust-note,.lgp-trust-grid p) { color: var(--edition-pale); }
 .lgp-footer { background: var(--edition-night); color: var(--edition-pale); }
 .lgp-footer :is(.lgp-footer-base,.lgp-footer-in a) { color: var(--edition-pale); }
-.lgp-progress { background: var(--edition-citron); }
+.lgp-progress { background: var(--az-orange); }
 
 @media (max-width: 980px) {
   .lgp-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -444,7 +445,7 @@ main.article-content :is(.editorial-data-table,.racket-shape-table) :is(th,td) {
     --lgp-text: #151515;
     --lgp-muted: #333;
     --lgp-line: #aaa;
-    --lgp-link: #163730;
+    --lgp-link: #041e46;
   }
 }
 
@@ -669,7 +670,7 @@ html[data-theme="light"] .amazon-light-over {
     min-height: 52px;
     padding: .5rem;
     border-radius: 0;
-    border-top: 1px solid #546f64;
+    border-top: 1px solid #435f7a;
     visibility: visible;
     opacity: 1;
     pointer-events: auto;

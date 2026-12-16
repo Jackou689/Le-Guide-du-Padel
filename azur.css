@@ -1,13 +1,7 @@
 /* Les illustrations sont sans texte. Les liens fonctionnent aussi sans JavaScript. */
 body.page-home {
-  --lgp-bg:#fff; --lgp-text:var(--az-navy); --lgp-muted:#425b74; --lgp-line:#d8e1eb; --lgp-link:#005786;
-  --lgp-surface-2:#ecf7fb; --edition-night:var(--az-navy); --edition-pale:#d7e9f8;
   --edition-width:1380px; --edition-gutter:clamp(16px,3.8vw,58px); --az-radius:clamp(10px,1.1vw,16px);
   --az-gap:clamp(16px,2vw,30px); --az-space:clamp(22px,2.1vw,32px);
-}
-html[data-theme=dark] body.page-home {
-  --lgp-bg:#091f38; --lgp-text:#f6fbff; --lgp-muted:#c4d6e4; --lgp-line:#37546c;
-  --lgp-surface-2:#142f48; --lgp-link:#97eaff; --edition-night:#041830;
 }
 .lgp-home { font-family:var(--font-head); }
 .az-hero {
@@ -82,20 +76,20 @@ html[data-theme=dark] body.page-home {
 }
 .az-start a::after { display:none; }
 @media (min-width:701px) {
-  .az-list .lgp-card:nth-child(1 of :not([hidden])):nth-last-child(n+4 of :not([hidden])) {
+  .az-list .lgp-card:first-child:not([hidden]):nth-last-child(n+4 of :not([hidden])) {
     grid-row:span 3; grid-template-columns:1fr; grid-template-rows:1fr auto; padding-block:clamp(9px,.92vw,14px) 20px;
   }
-  .az-list .lgp-card:nth-child(1 of :not([hidden])):nth-last-child(n+4 of :not([hidden]))::after { display:none; }
-  .az-list .lgp-card:nth-child(1 of :not([hidden])):nth-last-child(n+4 of :not([hidden])) picture {
+  .az-list .lgp-card:first-child:not([hidden]):nth-last-child(n+4 of :not([hidden]))::after { display:none; }
+  .az-list .lgp-card:first-child:not([hidden]):nth-last-child(n+4 of :not([hidden])) picture {
     position:relative; width:100%; height:100%; min-height:min(18vw,290px); border-radius:var(--az-radius);
   }
-  .az-list .lgp-card:nth-child(1 of :not([hidden])):nth-last-child(n+4 of :not([hidden])) img {
+  .az-list .lgp-card:first-child:not([hidden]):nth-last-child(n+4 of :not([hidden])) img {
     position:absolute; inset:0; width:100%; height:100%; object-position:50% 32%;
   }
-  .lgp-home .az-list .lgp-card:nth-child(1 of :not([hidden])):nth-last-child(n+4 of :not([hidden])) h3 {
+  .lgp-home .az-list .lgp-card:first-child:not([hidden]):nth-last-child(n+4 of :not([hidden])) h3 {
     font-size:clamp(24px,2.45vw,38px);
   }
-  .az-list .lgp-card:nth-child(1 of :not([hidden])):nth-last-child(n+4 of :not([hidden])) p {
+  .az-list .lgp-card:first-child:not([hidden]):nth-last-child(n+4 of :not([hidden])) p {
     display:block; margin-top:.5em; max-width:58ch;
   }
   .az-list .lgp-card:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
@@ -107,8 +101,7 @@ html[data-theme=dark] body.page-home {
 .lgp-home .lgp-trust h2 { font-size:clamp(1.6rem,2.25vw,2.15rem); }
 .lgp-home .lgp-trust h3 { font-family:var(--font-head); }
 @media (prefers-reduced-motion:no-preference) {
-  .az-image img, .az-action svg, .az-all svg { transition:transform .24s ease; }
-  .az-start a:hover img { transform:scale(1.04); }
+  .az-action svg, .az-all svg { transition:transform .24s ease; }
   .az-action:hover svg, .az-all:hover svg { transform:translateX(4px); }
 }
 @media (min-width:1550px) {
