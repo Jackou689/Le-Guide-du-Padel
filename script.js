@@ -69,16 +69,33 @@
       }
     });
 
-    /* Filtre des guides (accueil) */
+    /* Conserver le filtre quand on revient d’un article, sans créer
+       d’étape supplémentaire dans l’historique ni de nouvelle URL. */
     var bar = d.querySelector('.lgp-filters');
     if (bar) {
+      var cards = d.querySelectorAll('.lgp-card[data-category]');
+      var filters = Array.from(bar.querySelectorAll('.lgp-filter'));
+      function showCategory(key) {
+        var current = filters.find(function (item) { return item.dataset.filter === key; }) || filters[0];
+        filters.forEach(function (item) {
+          item.setAttribute('aria-pressed', String(item === current));
+        });
+        cards.forEach(function (card) {
+          card.hidden = current.dataset.filter !== 'all' && card.dataset.category !== current.dataset.filter;
+        });
+      }
+      function restoreCategory() { showCategory(history.state?.lgpCategory); }
+      restoreCategory();
       bar.hidden = false;
-      var cards = [].slice.call(d.querySelectorAll('.lgp-card[data-category]')), btns = [].slice.call(bar.querySelectorAll('.lgp-filter'));
+      window.addEventListener('popstate', restoreCategory);
       bar.addEventListener('click', function (e) {
-        var btn = e.target.closest('.lgp-filter'); if (!btn) return;
-        var f = btn.getAttribute('data-filter');
-        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === btn)); });
-        cards.forEach(function (card) { card.hidden = !(f === 'all' || card.getAttribute('data-category') === f); });
+        var button = e.target.closest('.lgp-filter');
+        if (!button) return;
+        var key = button.dataset.filter;
+        showCategory(key);
+        try {
+          history.replaceState(Object.assign({}, history.state, {lgpCategory: key}), '');
+        } catch (error) { /* La lecture locale peut restreindre l’historique. */ }
       });
     }
 
