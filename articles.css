@@ -896,163 +896,77 @@ body.page-privacy .page-simple h1 { color: var(--c-cyan-22); margin-bottom: 20px
 body.page-privacy .page-simple h2 { color: var(--c-cyan-22); margin-top: 30px; font-size: 1.3rem; }
 body.page-privacy .page-simple p { line-height: 1.7; color: var(--slate-23); margin-bottom: 15px; }
 
-body.dark-mode.page-shoes-guide,body.dark-mode.page-racket-beginner,body.dark-mode.page-racket-tendinitis,body.dark-mode.page-rules-guide,body.dark-mode.page-privacy {
-    background-color: var(--c-night-deep);
-    color: var(--lgp-brume);
-}
-body.dark-mode.page-shoes-guide .article-content h1,body.dark-mode.page-racket-beginner .article-content h1,body.dark-mode.page-racket-tendinitis .article-content h1,body.dark-mode.page-rules-guide .article-content h1 {
-    color: var(--c-white) !important;
-    font-weight: 700;
-}
-body.dark-mode.page-shoes-guide .article-content h2,body.dark-mode.page-racket-beginner .article-content h2,body.dark-mode.page-racket-tendinitis .article-content h2,body.dark-mode.page-rules-guide .article-content h2 {
-    color: var(--c-white) !important;
-    border-bottom-color: var(--slate-36) !important;
-}
-body.dark-mode.page-shoes-guide .article-content h3,body.dark-mode.page-racket-beginner .article-content h3,body.dark-mode.page-racket-tendinitis .article-content h3,body.dark-mode.page-rules-guide .article-content h3 {
-    color: var(--c-cyan-72) !important;
-    font-weight: 700;
-}
-body.dark-mode.page-shoes-guide a,body.dark-mode.page-racket-beginner a,body.dark-mode.page-racket-tendinitis a,body.dark-mode.page-rules-guide a,body.dark-mode.page-privacy a {
-    color: var(--c-cyan-72);
-}
-body.dark-mode.page-shoes-guide p,body.dark-mode.page-racket-beginner p,body.dark-mode.page-racket-tendinitis p,body.dark-mode.page-rules-guide p,body.dark-mode.page-privacy p,body.dark-mode.page-shoes-guide li,body.dark-mode.page-racket-beginner li,body.dark-mode.page-racket-tendinitis li,body.dark-mode.page-rules-guide li,body.dark-mode.page-privacy li {
-    color: var(--slate-85);
-}
-body.dark-mode.page-shoes-guide .img-caption,body.dark-mode.page-racket-beginner .img-caption,body.dark-mode.page-racket-tendinitis .img-caption,body.dark-mode.page-rules-guide .img-caption,body.dark-mode.page-shoes-guide .schema-caption,body.dark-mode.page-racket-tendinitis .schema-caption,body.dark-mode.page-rules-guide .schema-caption {
-    color: var(--slate-66);
-}
 
-body.dark-mode.page-shoes-guide .ad-banner-top,body.dark-mode.page-racket-beginner .ad-banner-top,body.dark-mode.page-racket-tendinitis .ad-banner-top,body.dark-mode.page-rules-guide .ad-banner-top,body.dark-mode.page-shoes-guide .ad-banner-bottom,body.dark-mode.page-racket-beginner .ad-banner-bottom,body.dark-mode.page-racket-tendinitis .ad-banner-bottom,body.dark-mode.page-rules-guide .ad-banner-bottom,body.dark-mode.page-shoes-guide .ad-in-content,body.dark-mode.page-racket-beginner .ad-in-content,body.dark-mode.page-racket-tendinitis .ad-in-content,body.dark-mode.page-rules-guide .ad-in-content,body.dark-mode.page-shoes-guide .ad-sidebar-placeholder,body.dark-mode.page-racket-beginner .ad-sidebar-placeholder,body.dark-mode.page-racket-tendinitis .ad-sidebar-placeholder,body.dark-mode.page-rules-guide .ad-sidebar-placeholder { background: var(--slate-23) !important; border-color: var(--slate-36) !important; color: var(--slate-71) !important; }
-body.dark-mode.page-shoes-guide .erreur-box,body.dark-mode.page-racket-tendinitis .erreur-box,body.dark-mode.page-rules-guide .erreur-box { background: linear-gradient(145deg, var(--c-red-16) 0%, var(--c-red-08) 100%); border-left-color: var(--c-red-68); }
-body.dark-mode.page-shoes-guide .erreur-box h2,body.dark-mode.page-racket-tendinitis .erreur-box h2 { color: var(--c-red-89); }
-body.dark-mode.page-shoes-guide .erreur-box p,body.dark-mode.page-racket-tendinitis .erreur-box p,body.dark-mode.page-rules-guide .erreur-box p { color: var(--c-red-80); }
-body.dark-mode.page-shoes-guide .astuce-box,body.dark-mode.page-racket-tendinitis .astuce-box,body.dark-mode.page-rules-guide .astuce-box { background: linear-gradient(145deg, var(--c-green-26) 0%, var(--c-green-15) 100%); border-left-color: var(--c-green-77); }
 
-body.dark-mode.page-shoes-guide .astuce-box p,body.dark-mode.page-racket-tendinitis .astuce-box p,body.dark-mode.page-rules-guide .astuce-box p { color: var(--c-green-85); }
-body.dark-mode.page-racket-tendinitis .recap-box { background: var(--c-orange-19); border-left-color: var(--c-orange-67); }
-body.dark-mode.page-racket-tendinitis .recap-box h3 { color: var(--c-orange-87); }
-body.dark-mode.page-racket-tendinitis .recap-box p { color: var(--c-orange-76); }
-body.dark-mode.page-shoes-guide .next-step-box,body.dark-mode.page-racket-beginner .next-step-box,body.dark-mode.page-racket-tendinitis .next-step-box,body.dark-mode.page-rules-guide .next-step-box { background: var(--c-cyan-28); border-color: var(--c-cyan-45); }
-body.dark-mode.page-shoes-guide .next-step-box h3,body.dark-mode.page-racket-beginner .next-step-box h3,body.dark-mode.page-racket-tendinitis .next-step-box h3,body.dark-mode.page-rules-guide .next-step-box h3 { color: var(--c-cyan-80); }
-body.dark-mode.page-shoes-guide .next-step-box p,body.dark-mode.page-racket-beginner .next-step-box p,body.dark-mode.page-racket-tendinitis .next-step-box p,body.dark-mode.page-rules-guide .next-step-box p { color: var(--lgp-brume); }
-body.dark-mode.page-shoes-guide .entry-card,body.dark-mode.page-racket-tendinitis .entry-card { background: var(--slate-23); border-color: var(--slate-36); }
-body.dark-mode.page-shoes-guide .entry-card h4,body.dark-mode.page-racket-tendinitis .entry-card h4 { color: var(--lgp-brume); }
-body.dark-mode.page-shoes-guide .entry-card p,body.dark-mode.page-racket-tendinitis .entry-card p { color: var(--slate-71); }
-body.dark-mode.page-racket-tendinitis .tag-foam,body.dark-mode.page-shoes-guide .tag-chevron { background: var(--slate-36); color: var(--lgp-brume); }
-body.dark-mode.page-racket-tendinitis .tag-round,body.dark-mode.page-shoes-guide .tag-mixte { background: var(--c-green-32); color: var(--c-green-93); }
-body.dark-mode.page-racket-tendinitis .tag-light,body.dark-mode.page-shoes-guide .tag-omni { background: var(--c-red-31); color: var(--c-orange-87); }
-body.dark-mode.page-shoes-guide .product-card,body.dark-mode.page-racket-beginner .product-card,body.dark-mode.page-racket-tendinitis .product-card { background: var(--slate-23); border-color: var(--c-cyan-45); }
-body.dark-mode.page-shoes-guide .product-title,body.dark-mode.page-racket-tendinitis .product-title { color: var(--lgp-brume); }
-body.dark-mode.page-shoes-guide .product-desc,body.dark-mode.page-racket-tendinitis .product-desc { color: var(--slate-71); }
-body.dark-mode.page-shoes-guide .schema-container,body.dark-mode.page-racket-tendinitis .schema-container,body.dark-mode.page-rules-guide .schema-container { background: var(--slate-23); border-color: var(--slate-36); }
-body.dark-mode.page-shoes-guide .schema-svg,body.dark-mode.page-racket-tendinitis .schema-svg,body.dark-mode.page-rules-guide .schema-svg { background: var(--slate-12-2); border-color: var(--slate-36); }
-body.dark-mode.page-shoes-guide .schema-svg text,body.dark-mode.page-racket-tendinitis .schema-svg text,body.dark-mode.page-rules-guide .schema-svg text { fill: var(--lgp-brume); }
-body.dark-mode.page-racket-tendinitis .schema-svg line,body.dark-mode.page-rules-guide .schema-svg line { stroke: var(--slate-36); }
-body.dark-mode.page-shoes-guide .img-caption,body.dark-mode.page-racket-beginner .img-caption,body.dark-mode.page-racket-tendinitis .img-caption,body.dark-mode.page-rules-guide .img-caption,body.dark-mode.page-shoes-guide .schema-caption,body.dark-mode.page-racket-tendinitis .schema-caption,body.dark-mode.page-rules-guide .schema-caption { color: var(--slate-71); }
-body.dark-mode.page-shoes-guide .disclaimer-affiliation,body.dark-mode.page-racket-tendinitis .disclaimer-affiliation { background: var(--slate-23); border-color: var(--slate-36); color: var(--slate-71); }
-body.dark-mode.page-shoes-guide .sidebar,body.dark-mode.page-racket-beginner .sidebar,body.dark-mode.page-racket-tendinitis .sidebar,body.dark-mode.page-rules-guide .sidebar {
-    background-color: transparent !important;
-}
-body.dark-mode.page-shoes-guide .sidebar-widget,body.dark-mode.page-racket-beginner .sidebar-widget,body.dark-mode.page-racket-tendinitis .sidebar-widget,body.dark-mode.page-rules-guide .sidebar-widget,body.dark-mode.page-shoes-guide .ad-sidebar-placeholder,body.dark-mode.page-racket-beginner .ad-sidebar-placeholder,body.dark-mode.page-racket-tendinitis .ad-sidebar-placeholder,body.dark-mode.page-rules-guide .ad-sidebar-placeholder {
-    background-color: var(--slate-16) !important;
-    border-color: var(--slate-27) !important;
-    color: var(--slate-66) !important;
-}
-body.dark-mode.page-shoes-guide .sidebar-widget h3,body.dark-mode.page-racket-beginner .sidebar-widget h3,body.dark-mode.page-racket-tendinitis .sidebar-widget h3,body.dark-mode.page-rules-guide .sidebar-widget h3 {
-    color: var(--c-white) !important;
-    border-bottom: 2px solid var(--slate-27) !important;
-    padding-bottom: 10px;
-}
-body.dark-mode.page-shoes-guide .sidebar-widget p,body.dark-mode.page-racket-beginner .sidebar-widget p,body.dark-mode.page-racket-tendinitis .sidebar-widget p,body.dark-mode.page-rules-guide .sidebar-widget p {
-    color: var(--slate-85) !important;
-}
 
-body.dark-mode.page-shoes-guide .entry-card,body.dark-mode.page-racket-tendinitis .entry-card {
-    background-color: var(--c-night-deep) !important;
-    border-color: var(--slate-27) !important;
-    color: var(--c-white) !important;
-}
-body.dark-mode.page-shoes-guide .entry-card h4,body.dark-mode.page-racket-tendinitis .entry-card h4 {
-    color: var(--c-white) !important;
-}
-body.dark-mode.page-shoes-guide .entry-card p,body.dark-mode.page-racket-tendinitis .entry-card p {
-    color: var(--slate-66) !important;
-}
-body.dark-mode.page-shoes-guide .breadcrumb,body.dark-mode.page-racket-beginner .breadcrumb,body.dark-mode.page-racket-tendinitis .breadcrumb,body.dark-mode.page-rules-guide .breadcrumb,body.dark-mode.page-privacy .breadcrumb { color: var(--slate-85); }
-body.dark-mode.page-shoes-guide .breadcrumb a,body.dark-mode.page-racket-beginner .breadcrumb a,body.dark-mode.page-racket-tendinitis .breadcrumb a,body.dark-mode.page-rules-guide .breadcrumb a,body.dark-mode.page-privacy .breadcrumb a { color: var(--c-cyan-81); }
-body.dark-mode.page-shoes-guide .ad-placeholder,body.dark-mode.page-racket-beginner .ad-placeholder,body.dark-mode.page-racket-tendinitis .ad-placeholder,body.dark-mode.page-rules-guide .ad-placeholder { background: var(--slate-16) !important; border-color: var(--slate-27) !important; color: var(--slate-66) !important; }
-body.dark-mode.page-shoes-guide .article-byline-spaced,body.dark-mode.page-racket-beginner .article-byline-spaced,body.dark-mode.page-racket-tendinitis .article-byline-spaced,body.dark-mode.page-rules-guide .article-byline-spaced { color: var(--slate-85); }
-body.dark-mode.page-shoes-guide .link-accent-strong,body.dark-mode.page-racket-tendinitis .link-accent-strong,body.dark-mode.page-rules-guide .link-accent-strong { color: var(--c-cyan-81); }
-body.dark-mode.page-shoes-guide .affiliate-disclosure,body.dark-mode.page-racket-beginner .affiliate-disclosure,body.dark-mode.page-racket-tendinitis .affiliate-disclosure,body.dark-mode.page-rules-guide .affiliate-disclosure { background: var(--c-orange-17); border-color: var(--lgp-amber); color: var(--c-amber-96); }
-body.dark-mode.page-shoes-guide .health-disclaimer,body.dark-mode.page-racket-tendinitis .health-disclaimer { background: var(--c-blue-16); border-color: var(--c-cyan-67); color: var(--c-cyan-92); }
-body.dark-mode.page-racket-tendinitis .health-sources { background: var(--slate-16); border-color: var(--slate-27); }
-body.dark-mode.page-privacy .page-simple {
-    background: var(--slate-16) !important;
-    border-color: var(--slate-27) !important;
-    color: var(--lgp-brume) !important;
-}
-body.dark-mode.page-privacy .page-simple h1,body.dark-mode.page-privacy .page-simple h2 {
-    color: var(--c-white) !important;
-}
-body.dark-mode.page-privacy .page-simple p,body.dark-mode.page-privacy .page-simple li {
-    color: var(--slate-85) !important;
-}
-body.dark-mode.page-privacy .page-simple a {
-    color: var(--c-cyan-81) !important;
-}
-body.dark-mode.page-privacy .page-simple code {
-    color: var(--c-white);
-    background: var(--c-night-deep);
-    padding: 0.1em 0.35em;
-    border-radius: 4px;
-}
-body.dark-mode.page-shoes-guide .erreur-box,body.dark-mode.page-racket-tendinitis .erreur-box,body.dark-mode.page-rules-guide .erreur-box {
-    padding: 18px 20px;
-    margin: 25px 0;
-}
-body.dark-mode.page-shoes-guide .article-content .erreur-box h2,body.dark-mode.page-racket-tendinitis .article-content .erreur-box h2,body.dark-mode.page-rules-guide .article-content .erreur-box h4 {
-    margin: 0 0 12px;
-    padding: 0;
-    border: 0;
-    font-size: 1.1rem !important;
-    line-height: 1.4;
-}
-body.dark-mode.page-shoes-guide .article-content .erreur-box p,body.dark-mode.page-racket-tendinitis .article-content .erreur-box p,body.dark-mode.page-rules-guide .article-content .erreur-box p {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.65;
-}
-body.dark-mode.page-racket-beginner .affiliate-box,body.dark-mode.page-rules-guide .affiliate-box {
-    background: linear-gradient(135deg, var(--slate-12) 0%, var(--c-night-deep) 100%) !important;
-    border-color: var(--c-orange-60) !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
-}
-body.dark-mode.page-racket-beginner .affiliate-box h3,body.dark-mode.page-rules-guide .affiliate-box h3,body.dark-mode.page-racket-beginner .affiliate-box p,body.dark-mode.page-rules-guide .affiliate-box p {
-    color: var(--c-white) !important;
-}
-body.dark-mode.page-racket-beginner .affiliate-box .product-card {
-    background: var(--slate-16) !important;
-    border-color: var(--slate-36) !important;
-    color: var(--lgp-brume) !important;
-}
-body.dark-mode.page-racket-beginner .affiliate-box .product-name,body.dark-mode.page-racket-beginner .affiliate-box .product-name:link,body.dark-mode.page-racket-beginner .affiliate-box .product-name:visited {
-    color: var(--c-white) !important;
-    text-decoration-color: var(--slate-66) !important;
-}
-body.dark-mode.page-racket-beginner .affiliate-box .product-price {
-    color: var(--c-red-76) !important;
-}
-body.dark-mode.page-home .affiliate-box .btn-amazon-small,body.dark-mode.page-shoes-guide .affiliate-box .btn-amazon-small,body.dark-mode.page-racket-beginner .affiliate-box .btn-amazon-small,body.dark-mode.page-racket-tendinitis .affiliate-box .btn-amazon-small,body.dark-mode.page-rules-guide .affiliate-box .btn-amazon-small,body.dark-mode.page-privacy .affiliate-box .btn-amazon-small,body.dark-mode.page-home .affiliate-box .btn-amazon,body.dark-mode.page-shoes-guide .affiliate-box .btn-amazon,body.dark-mode.page-racket-beginner .affiliate-box .btn-amazon,body.dark-mode.page-racket-tendinitis .affiliate-box .btn-amazon,body.dark-mode.page-rules-guide .affiliate-box .btn-amazon,body.dark-mode.page-privacy .affiliate-box .btn-amazon,body.dark-mode.page-home .affiliate-box a.btn-amazon,body.dark-mode.page-shoes-guide .affiliate-box a.btn-amazon,body.dark-mode.page-racket-beginner .affiliate-box a.btn-amazon,body.dark-mode.page-racket-tendinitis .affiliate-box a.btn-amazon,body.dark-mode.page-rules-guide .affiliate-box a.btn-amazon,body.dark-mode.page-privacy .affiliate-box a.btn-amazon {
-    color: var(--c-night-deep) !important;
-}
-body.dark-mode.page-racket-beginner .affiliate-box .product-card:hover,body.dark-mode.page-racket-beginner .affiliate-box .product-card:focus-visible {
-    border-color: var(--c-cyan-67) !important;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35) !important;
-}
-body.dark-mode.page-privacy .privacy-update { color: var(--slate-85); }
-body.dark-mode.page-privacy .privacy-table th { background: var(--slate-16); color: var(--c-white); border-color: var(--slate-36); }
-body.dark-mode.page-privacy .privacy-table td { color: var(--slate-85); border-color: var(--slate-36); }
-body.dark-mode.page-privacy .privacy-table code { background: var(--c-night-deep); color: var(--c-white); padding: .1em .35em; border-radius: 4px; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 body.dark-mode.page-shoes-guide,body.dark-mode.page-racket-beginner,body.dark-mode.page-racket-tendinitis,body.dark-mode.page-rules-guide,body.dark-mode.page-privacy {
     background-color: var(--c-night-deep);

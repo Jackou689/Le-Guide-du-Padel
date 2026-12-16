@@ -1,0 +1,241 @@
+.lgp-score .score-rotation {
+  margin: .75rem 0;
+  padding: 0 .85rem .15rem;
+  border: 1px solid var(--lgp-line);
+  border-radius: var(--lgp-r-sm);
+}
+.lgp-score .score-rotation summary {
+  align-content: center;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lgp-score .score-rotation summary:focus-visible {
+  outline: 3px solid var(--lgp-focus);
+  outline-offset: 2px;
+}
+.lgp-score .rotation-status,
+.lgp-score .rotation-context {
+  margin: .35rem 0 .65rem;
+  font-weight: 700;
+}
+.lgp-score .rotation-note {
+  margin: .6rem 0;
+  color: var(--lgp-muted);
+  font-size: .86rem;
+  line-height: 1.45;
+}
+.lgp-score .rotation-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .65rem;
+}
+.lgp-score .rotation-pairs fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .45rem .7rem .65rem;
+  border: 1px solid var(--lgp-line);
+  border-radius: var(--lgp-r-sm);
+}
+.lgp-score .rotation-pairs legend { font-weight: 700; }
+.lgp-score .rotation-field {
+  display: grid;
+  justify-items: start;
+  gap: .2rem;
+}
+.lgp-score .rotation-field + .rotation-field { margin-top: .55rem; }
+
+/* V25. Les commandes gardent leur place pendant les échanges. */
+#compteur {
+  padding: clamp(12px, 3.8vw, 24px);
+  border-radius: 18px;
+}
+#compteur h2.score-title {
+  color: var(--lgp-text) !important;
+  margin: 0 0 .45rem !important;
+  padding: 0 !important;
+  border: none !important;
+  font: 700 clamp(1.25rem, 3.4vw, 1.55rem)/1.28 var(--font-head) !important;
+  letter-spacing: -.025em;
+}
+#compteur p.score-intro {
+  margin: 0 0 .85rem;
+  font: 400 .96rem/1.48 var(--lgp-font);
+  color: var(--lgp-muted);
+  max-width: 67ch;
+  text-wrap: balance;
+}
+#compteur .score-settings {
+  gap: .35rem .65rem;
+  justify-content: space-between;
+}
+#compteur .score-settings label { font-size: .94rem; }
+#compteur select {
+  font-size: 1rem;
+  padding-inline: .5rem;
+  border-color: var(--lgp-muted);
+}
+#compteur .score-rule, #compteur .score-storage {
+  font-size: .86rem;
+  line-height: 1.42;
+  color: var(--lgp-muted);
+  margin: .45rem 0 0;
+}
+#compteur .score-phase {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font: 700 .96rem/1.4 var(--font-head);
+  margin: 1rem 0 .55rem;
+}
+#compteur .score-phase::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--lgp-line);
+}
+#compteur .score-rotation {
+  margin: 0 0 .65rem;
+  padding: 0 .7rem;
+  border-radius: 10px;
+}
+#compteur .score-rotation summary { font-size: .93rem; line-height: 1.4; padding-block: .72rem; }
+#compteur .score-rotation[open] { padding-bottom: .45rem; }
+#compteur .rotation-status {
+  border-radius: 8px;
+  background: var(--lgp-surface-2);
+  padding: .6rem .7rem;
+  color: var(--lgp-text);
+  margin: 0 0 .6rem;
+  line-height: 1.4;
+}
+#compteur .score-pairs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 14px;
+  gap: 2px;
+}
+#compteur .score-pair {
+  background: #092541;
+  color: #fff;
+  text-align: center;
+  align-items: stretch;
+  padding: clamp(.55rem, 2.4vw, 1.2rem);
+}
+#compteur .score-pair + .score-pair { background: #0c403c; }
+#compteur .score-team { font: 600 .95rem/1.35 var(--font-head); }
+#compteur .score-reading {
+  flex-direction: column;
+  align-items: center;
+  gap: .16rem;
+  margin: .25rem 0 .4rem;
+}
+#compteur .score-value {
+  display: inline-block;
+  max-width: 100%;
+  color: #fff;
+  font: 700 clamp(2.5rem, 11vw, 3.7rem)/1.07 var(--font-head);
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#compteur .score-reading span:not(.score-value) { color: #c9dbe6; font-size: .81rem; }
+#compteur .score-detail {
+  font-size: .9rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: .75rem;
+}
+#compteur .score-pair .score-add {
+  min-height: 52px;
+  width: 100%;
+  border-radius: 10px;
+  padding: .55rem .25rem;
+  background: #d1f35d;
+  color: #092541;
+  font: 700 clamp(.87rem,2.5vw,1.02rem)/1.3 var(--lgp-font);
+  touch-action: manipulation;
+}
+#compteur .score-pair .score-add::before {
+  content: "+";
+  font-size: 1.15em;
+  margin-inline-end: .3em;
+}
+#compteur .score-pair .score-add:focus-visible { outline-offset: 2px; }
+#compteur .score-pair .score-add:active:not(:disabled) { background: #f1ffb3; }
+#compteur [data-score="panel"] > .score-actions {
+  display: grid;
+  grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+  margin: .6rem 0;
+  gap: .5rem;
+}
+#compteur button.score-secondary, #compteur .score-confirm button {
+  border-radius: 10px;
+  padding: .55rem .65rem;
+}
+#compteur [data-score="undo"] {
+  background: var(--lgp-surface-2);
+  color: var(--lgp-text);
+}
+#compteur .score-caption, #compteur .score-history {
+  color: var(--lgp-text);
+  margin: .6rem 0;
+  line-height: 1.4;
+}
+#compteur .score-caption {
+  text-align: center;
+  background: var(--lgp-surface-2);
+  padding: .55rem .7rem;
+  border-radius: 9px;
+}
+#compteur .score-confirm { margin-block: .6rem; }
+#compteur .score-confirm [data-score="clear"] { color: white; background: #a42b32; }
+#compteur .score-confirm .score-actions { gap: .6rem; }
+@media (max-width: 360px) {
+  #compteur .score-pair .score-add::before { content: none; }
+  #compteur .score-settings { gap: .25rem; }
+  #compteur .score-settings label { font-size: .85rem; }
+  #compteur .score-rotation { padding-inline: .5rem; }
+  #compteur .score-pair { padding: .48rem; }
+  #compteur .score-detail { font-size: .82rem; }
+}
+@media (max-width: 295px) {
+  #compteur .score-pairs, #compteur [data-score="panel"] > .score-actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #compteur button:not(:disabled) { transition: transform 110ms ease-out, background-color 140ms; }
+  #compteur button:not(:disabled):active { transform: scale(.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #compteur *, #compteur *::before, #compteur *::after { animation: none !important; transition: none !important; }
+}
+#compteur .score-settings select:disabled {
+  opacity: 1;
+  background: var(--lgp-surface-2);
+  color: var(--lgp-text);
+  border-color: var(--lgp-line);
+  -webkit-text-fill-color: currentColor;
+}
+#compteur [data-score="panel"] > .score-actions > button {
+  text-wrap: balance;
+  padding-inline: .35rem;
+}
+@media (max-width: 360px) {
+  #compteur .score-phase { margin-block: .55rem .35rem; }
+  #compteur p.score-intro { margin-bottom: .45rem; line-height: 1.36; }
+  #compteur .score-rule { margin-top: .2rem; }
+  #compteur .score-rotation { margin-bottom: .45rem; }
+}
+/* Lors de la confirmation et en fin de match, retirer le remplissage des boutons inactifs. */
+#compteur .score-pair .score-add:disabled {
+  opacity: 1;
+  background: transparent;
+  color: #c8d6df;
+  border: 1px dashed #91a8ba;
+  cursor: not-allowed;
+}
+#compteur [data-score="panel"] > .score-actions .score-secondary:disabled {
+  opacity: 1;
+  background: transparent;
+  color: var(--lgp-muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}

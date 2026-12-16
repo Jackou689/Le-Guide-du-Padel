@@ -49,9 +49,30 @@
       window.addEventListener('resize', function () { if (innerWidth > 860 && m.classList.contains('is-open')) close(); });
     }
 
+    /* Conserver un seul interrupteur de thème, dans le menu sur petit écran. */
+    var head = d.querySelector('.lgp-header-in');
+    var mobile = window.matchMedia('(max-width: 860px)');
+    if (head && sw && m) {
+      function placeTheme() {
+        var nav = m.querySelector('nav');
+        if (mobile.matches) nav.after(sw);
+        else head.appendChild(sw);
+      }
+      placeTheme();
+      mobile.addEventListener('change', placeTheme);
+    }
+    /* Les liens « Tous les guides » doivent aussi annuler un filtre en cours. */
+    d.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href]');
+      if (link && link.hash === '#guides' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+        d.querySelector('.lgp-filter[data-filter="all"][aria-pressed="false"]')?.click();
+      }
+    });
+
     /* Filtre des guides (accueil) */
     var bar = d.querySelector('.lgp-filters');
     if (bar) {
+      bar.hidden = false;
       var cards = [].slice.call(d.querySelectorAll('.lgp-card[data-category]')), btns = [].slice.call(bar.querySelectorAll('.lgp-filter'));
       bar.addEventListener('click', function (e) {
         var btn = e.target.closest('.lgp-filter'); if (!btn) return;
