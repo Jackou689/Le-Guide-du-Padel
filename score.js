@@ -145,10 +145,145 @@
     return count + " " + (count > 1 ? plural : singular);
   }
 
+  function servicePosition(match, firstPair) {
+    const { score, format } = match;
+    if (score.winner !== null) return null;
+    const set = score.completedSets.length;
+    const total = (values) => values[0] + values[1];
+    const games = total(score.games);
+    const points = total(score.points);
+    const tieBreak = isTieBreak(score);
+    // A tie-break counts as one game for the next set's opening pair.
+    const playedGames = score.completedSets.reduce((sum, result) => sum + total(result.games), 0);
+    const setPair = (firstPair + playedGames) % 2;
+    const turn = games + (tieBreak ? Math.floor((points + 1) / 2) : 0);
+    const pair = (setPair + turn) % 2;
+    const changeEnds = tieBreak && points > 0
+      ? points % 6 === 0
+      : points === 0 && (games % 2 === 1 || (games === 0 && set > 0 && total(score.completedSets[set - 1].games) % 2 === 1));
+
+    return {
+      set, setPair, pair, partner: Math.floor(turn / 2) % 2,
+      side: points % 2,
+      choice: !tieBreak && isDecisivePoint(format, score.points),
+      changeEnds,
+    };
+  }
+
+  function serviceText(position, settings, chosenSide) {
+    const { pair, partner, side, choice } = position;
+    const other = 1 - pair;
+    const server = PAIRS[pair] + (1 + (settings[pair].first ^ partner));
+    if (choice && chosenSide === "") {
+      return server + " sert. La paire " + PAIRS[other] + " choisit le côté de relance.";
+    }
+    const serviceSide = choice ? Number(chosenSide) : side;
+    const receiver = PAIRS[other] + (1 + (settings[other].right ^ serviceSide));
+    return server + " sert à " + (serviceSide === 0 ? "droite" : "gauche") + ". " + receiver + " relance.";
+  }
+
+  function mountRotation(root) {
+    if (!root) return null;
+    const parts = {};
+    for (const element of root.querySelectorAll("[data-rotation]")) parts[element.dataset.rotation] = element;
+    const settings = new Map();
+    const fields = PAIRS.map((pair) => ({ first: parts["first-" + pair], right: parts["right-" + pair] }));
+    let firstPair = null;
+    let current;
+    let position;
+    let editing = false;
+    let choosingPair = false;
+
+    function render(match) {
+      if (current && (current.match !== match || current.points !== match.log.length)) {
+        parts.side.value = "";
+      }
+      const set = match.score.completedSets.length;
+      if (current && current.set !== set) {
+        editing = false;
+        if (set < current.set) {
+          for (const index of settings.keys()) {
+            if (index > set) settings.delete(index);
+          }
+        }
+      }
+      current = { match, points: match.log.length, set };
+      position = servicePosition(match, firstPair ?? 0);
+      const entry = position && settings.get(position.set);
+      const configuring = position && (!entry || editing);
+      if (configuring) {
+        choosingPair = firstPair === null || position.set === 0;
+        parts.starter.hidden = !choosingPair;
+        parts.opener.disabled = !choosingPair;
+        if (!entry && parts.form.dataset.set !== String(position.set)) {
+          parts.form.dataset.set = String(position.set);
+          parts.opener.value = "";
+          for (const pair of fields) pair.first.value = pair.right.value = "";
+        }
+        parts.context.hidden = choosingPair;
+        parts.context.textContent = choosingPair ? ""
+          : "La paire " + PAIRS[position.setPair] + " ouvre le set " + (position.set + 1) + ".";
+      }
+      parts.form.hidden = !configuring;
+      parts.edit.hidden = !entry || editing;
+      parts.cancel.hidden = !entry;
+      parts.decisive.hidden = !entry || editing || !position.choice;
+      const message = !position ? "Match terminé."
+        : [position.changeEnds ? "Changez de bout de terrain." : "",
+          entry && !editing ? serviceText(position, entry, parts.side.value)
+            : "Renseignez les repères du set " + (position.set + 1) + " pour afficher le prochain service."].filter(Boolean).join(" ");
+      if (parts.status.textContent !== message) parts.status.textContent = message;
+    }
+
+    parts.form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!position || (!editing && settings.has(position.set))) return;
+      if (choosingPair) {
+        firstPair = Number(parts.opener.value) ^ servicePosition(current.match, 0).setPair;
+      }
+      settings.set(position.set, fields.map(({ first, right }) => ({
+        first: Number(first.value), right: Number(right.value),
+      })));
+      editing = false;
+      render(current.match);
+      parts.edit.focus();
+    });
+    parts.edit.addEventListener("click", () => {
+      const entry = settings.get(position.set);
+      fields.forEach((pair, index) => {
+        pair.first.value = String(entry[index].first);
+        pair.right.value = String(entry[index].right);
+      });
+      parts.opener.value = String(position.setPair);
+      editing = true;
+      render(current.match);
+      (choosingPair ? parts.opener : fields[0].first).focus();
+    });
+    parts.cancel.addEventListener("click", () => {
+      editing = false;
+      render(current.match);
+      parts.edit.focus();
+    });
+    parts.side.addEventListener("change", () => render(current.match));
+
+    return {
+      render,
+      reset() {
+        settings.clear();
+        firstPair = null;
+        editing = false;
+        current = null;
+        delete parts.form.dataset.set;
+        parts.side.value = "";
+      },
+    };
+  }
+
   function mount(root, view) {
     const parts = {};
     for (const element of root.querySelectorAll("[data-score]")) parts[element.dataset.score] = element;
     const addButtons = [parts["add-a"], parts["add-b"]];
+    const rotation = mountRotation(root.querySelector?.("[data-score-rotation]"));
     let match = new Match();
     let storage;
     let confirming = false;
@@ -183,6 +318,7 @@
     }
 
     function render(notice) {
+      rotation?.render(match);
       const { score } = match;
       const finished = score.winner !== null;
       const started = match.log.length > 0;
@@ -224,6 +360,17 @@
       }
     }
 
+    // Le score est déjà enregistré et affiché. Seule sa valeur est animée.
+    function signalPoint(pair, undo) {
+      const value = parts[pair === 0 ? "value-a" : "value-b"];
+      if (!value.animate || !view.matchMedia?.("(prefers-reduced-motion: no-preference)").matches) return;
+      value.animate([
+        { transform: "scale(1)", color: "#fff" },
+        { transform: undo ? "scale(.91)" : "scale(1.13)", color: "#d1f35d", offset: .36 },
+        { transform: "scale(1)", color: "#fff" }
+      ], { duration: undo ? 175 : 235, easing: "ease-out" });
+    }
+
     parts.format.addEventListener("change", () => {
       if (match.log.length === 0 && validFormat(parts.format.value)) match = new Match(parts.format.value);
       render("Règle sélectionnée. " + RULES[match.format]);
@@ -235,13 +382,16 @@
         save();
         render("Point pour la paire " + PAIRS[pair] + ".");
         if (moveFocusOnWin) parts.undo.focus();
+        signalPoint(pair, false);
       });
     });
     parts.undo.addEventListener("click", () => {
+      const removed = match.log[match.log.length - 1];
       if (confirming || !match.undo()) return;
       save();
       render("Dernier point annulé.");
       if (match.log.length === 0) addButtons[0].focus();
+      signalPoint(removed, true);
     });
     parts.reset.addEventListener("click", () => {
       if (!match.log.length) return;
@@ -265,6 +415,7 @@
     parts.clear.addEventListener("click", () => {
       if (!confirming) return;
       match = new Match(match.format);
+      rotation?.reset();
       confirming = false;
       save();
       render("Nouveau match.");
@@ -276,7 +427,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { Match, gameLabels, isTieBreak, captionText, phaseText, historyText, mount, STORAGE_KEY };
+    module.exports = { Match, servicePosition, serviceText, gameLabels, isTieBreak, captionText, phaseText, historyText, mount, STORAGE_KEY };
   }
   if (typeof document !== "undefined") {
     function start() {
