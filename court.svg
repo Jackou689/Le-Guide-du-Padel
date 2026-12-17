@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="205" height="780" viewBox="0 0 205 780">
+ <defs>
+ <radialGradient id="ball" cx=".28" cy=".2" r=".8"><stop stop-color="#f8ffb4"/><stop offset=".7" stop-color="#cced39"/><stop offset="1" stop-color="#96c812"/></radialGradient>
+ <g id="b"><circle r="33" fill="url(#ball)"/><path d="M-25 -21 Q-1 -5 -25 21M25 -21 Q1 -5 25 21" fill="none" stroke="#fff" stroke-width="4"/></g>
+ </defs>
+ <g fill="none" stroke="#288fd3"><path d="M-8 12Q18 34 113 172T19 516Q97 233 214 489" stroke-width="2" opacity=".38" stroke-dasharray="6 10"/><path d="M-88 707 196 572M57 637l57 137" stroke-width="6" opacity=".15"/></g>
+ <use href="#b" transform="translate(103 157) rotate(-35)" opacity=".74"/>
+ <use href="#b" transform="translate(36 491) rotate(65) scale(.5)" opacity=".52"/>
+ <g stroke="#0f99d1" opacity=".38" stroke-linecap="round" stroke-width="4"><path d="m45 131 26 19m-24-1 16 11m-2-41 10 10"/></g>
+</svg>
