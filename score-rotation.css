@@ -120,7 +120,7 @@
   align-items: stretch;
   padding: clamp(.55rem, 2.4vw, 1.2rem);
 }
-#compteur .score-pair + .score-pair { background: #174974; }
+#compteur .score-pair + .score-pair { background: #0c403c; }
 #compteur .score-team { font: 600 .95rem/1.35 var(--font-head); }
 #compteur .score-reading {
   flex-direction: column;
