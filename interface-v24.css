@@ -753,3 +753,96 @@ html[data-theme=dark] .lgp-header .lgp-nav a.lgp-tool-link[href]:is(:hover,:focu
 }
 /* Sans script, le lien du compteur et le pied de page restent navigables. */
 html:not([data-theme]) :is(.lgp-burger,.lgp-switch) { display:none; }
+
+/* Colonne de lecture centrée. Le fil d’Ariane suit le bord du texte. */
+@media screen {
+  body:has(main.article-content) {
+    --reading-width:41rem;
+    --reading-gap:clamp(2rem,4vw,3.75rem);
+    --reading-frame:calc(var(--reading-width) + 2 * var(--edition-gutter));
+  }
+  body:has(main.article-content) :is(.container.layout-grid, .breadcrumb) {
+    width:100%;
+    max-width:var(--reading-frame) !important;
+    padding-inline:var(--edition-gutter);
+    margin-inline:auto;
+  }
+  body:has(main.article-content) .layout-grid {
+    grid-template-columns:minmax(0,1fr);
+    gap:var(--reading-gap);
+  }
+  html body main.article-content > :is(p:not(.article-byline-spaced), ul, ol),
+  html body main.article-content > :is(ul,ol) > li {
+    font-size:clamp(1.0625rem,.86rem + .78vw,1.25rem) !important;
+    line-height:1.64 !important;
+    text-align:start;
+    text-wrap:pretty;
+  }
+  @media (min-width: 46rem) {
+    html body main.article-content > :is(p:not(.article-byline-spaced), ul, ol),
+    html body main.article-content > :is(ul,ol) > li {
+      font-size:1.25rem !important;
+    }
+  }
+  @media (min-width: 63rem) {
+    body:has(main.article-content) {
+      --reading-frame:calc(var(--reading-width) + var(--reading-gap) + 20rem + 2 * var(--edition-gutter));
+    }
+    body:has(main.article-content) .container.layout-grid {
+      grid-template-columns:minmax(0,var(--reading-width)) minmax(15rem,1fr);
+    }
+  }
+  @media (min-width:701px) and (max-width:1007px) {
+    .layout-grid:has(main.article-content) .sidebar {
+      display:grid !important;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      position:static;
+    }
+  }
+}
+html body main.article-content :is(.editorial-jump-nav,.tactics-jump-nav):has(.lecture-plan):not(#v6) {
+  padding:0 clamp(14px,2.1vw,22px) !important;
+  margin-block:1.35rem;
+}
+main.article-content .lecture-plan { background:none; padding:0; border:0; margin:0; color:var(--lgp-text); }
+main.article-content .lecture-plan summary {
+  display:flex; align-items:center; gap:.6rem; padding:.9rem 0; min-height:52px;
+  color:var(--lgp-text); cursor:pointer; font:700 1.05rem/1.35 var(--font-head); list-style:none;
+}
+.lecture-plan summary::-webkit-details-marker { display:none; }
+main.article-content .lecture-plan summary::before {
+  content:""; height:.94em; width:.25em; background:var(--lgp-link); border-radius:2px;
+}
+html[data-theme=dark] main.article-content .lecture-plan summary::before { background:var(--edition-citron); }
+main.article-content .lecture-plan summary::after {
+  content:""; margin-inline:auto 5px; width:8px; height:8px; border:solid currentColor;
+  border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+main.article-content .lecture-plan[open] summary::after { transform:rotate(225deg); }
+.lecture-plan[open] > div { margin-bottom:.6rem; }
+html body main.article-content .choix-guide {
+  margin:1.25rem 0 1.6rem; border:1px solid var(--lgp-line); border-radius:14px;
+  background:var(--lgp-surface-2); overflow:hidden; color:var(--lgp-text);
+}
+html body main.article-content .choix-guide table {
+  width:100%; table-layout:fixed; border-spacing:0; border-collapse:collapse; margin:0; box-shadow:none;
+}
+html body main.article-content .choix-guide table :is(th,td) {
+  font:400 1rem/1.48 var(--font-head); padding:.75rem 1rem; text-align:left; vertical-align:top;
+  background:var(--lgp-surface); color:var(--lgp-text); border:0; border-bottom:1px solid var(--lgp-line);
+  text-transform:none; letter-spacing:normal; overflow-wrap:anywhere; white-space:normal;
+}
+html body main.article-content .choix-guide table th { font-weight:600; }
+html body main.article-content .choix-guide tr > :first-child { width:42%; }
+html body main.article-content .choix-guide thead th { background:var(--az-navy); color:white; }
+.choix-liens { display:flex; flex-wrap:wrap; gap:0 1.2rem; padding:.3rem 1rem; }
+html body main.article-content .choix-liens a[href] {
+  display:inline-flex; align-items:center; min-height:44px; color:var(--lgp-link) !important;
+  font:600 .94rem/1.35 var(--font-head); text-decoration:underline; text-underline-offset:.2em;
+}
+.choix-liens a::after { content:"↓"; margin-left:.35em; }
+@media (max-width:540px) {
+  html body main.article-content .choix-guide table :is(th,td) { padding:.64rem; font-size:.92rem; }
+  .choix-liens { padding-inline:.65rem; }
+}
+@media print { .lecture-plan { display:none; } }

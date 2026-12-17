@@ -68,6 +68,17 @@
         d.querySelector('.lgp-filter[data-filter="all"][aria-pressed="false"]')?.click();
       }
     });
+    // Sur téléphone, le sommaire se déplie à la demande. Garder le choix du lecteur.
+    var plan = d.querySelector('.lecture-plan');
+    if (plan) {
+      var widePlan = window.matchMedia('(min-width: 701px)');
+      var manualPlan = false;
+      plan.open = widePlan.matches;
+      plan.querySelector('summary').addEventListener('click', function () { manualPlan = true; });
+      widePlan.addEventListener('change', function (event) {
+        if (!manualPlan && !plan.contains(d.activeElement)) plan.open = event.matches;
+      });
+    }
 
     /* Conserver le filtre quand on revient d’un article, sans créer
        d’étape supplémentaire dans l’historique ni de nouvelle URL. */
