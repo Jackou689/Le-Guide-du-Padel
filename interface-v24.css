@@ -786,6 +786,7 @@ html:not([data-theme]) :is(.lgp-burger,.lgp-switch) { display:none; }
   }
   @media (min-width: 63rem) {
     body:has(main.article-content) {
+      --reading-width:49rem;
       --reading-frame:calc(var(--reading-width) + var(--reading-gap) + 20rem + 2 * var(--edition-gutter));
     }
     body:has(main.article-content) .container.layout-grid {
@@ -846,3 +847,10 @@ html body main.article-content .choix-liens a[href] {
   .choix-liens { padding-inline:.65rem; }
 }
 @media print { .lecture-plan { display:none; } }
+@media screen and (min-width:72rem) {
+  html body main.article-content > :is(p:not(.article-byline-spaced), ul, ol),
+  html body main.article-content > :is(ul,ol) > li{
+    font-size:1.34375rem!important;
+    line-height:1.58!important;
+  }
+}
