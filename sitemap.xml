@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://leguidedupadel.fr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://leguidedupadel.fr/a-propos</loc>
@@ -10,15 +10,15 @@
   </url>
   <url>
     <loc>https://leguidedupadel.fr/balles-padel</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://leguidedupadel.fr/chaussures-padel</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://leguidedupadel.fr/comptage-points-padel</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://leguidedupadel.fr/confidentialite</loc>
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://leguidedupadel.fr/echauffement-padel</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://leguidedupadel.fr/formes-raquette-padel</loc>
@@ -40,34 +40,42 @@
   </url>
   <url>
     <loc>https://leguidedupadel.fr/padel-ou-tennis</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://leguidedupadel.fr/raquette-debutant</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://leguidedupadel.fr/raquette-tendinite</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://leguidedupadel.fr/regles-padel</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://leguidedupadel.fr/sac-padel-debutant</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://leguidedupadel.fr/service-padel</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://leguidedupadel.fr/tactique-filet</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://leguidedupadel.fr/techniques-padel</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://leguidedupadel.fr/louer-ou-acheter-raquette-padel</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://leguidedupadel.fr/surgrip-padel</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
