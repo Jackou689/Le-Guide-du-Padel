@@ -1,7 +1,7 @@
 /* Tout le guide reste lisible quand les outils ou le stockage sont indisponibles. */
 (() => {
  'use strict';
- const catalog={"tactique-filet": ["Monter au filet à deux", "duo"], "chaussures-padel": ["Choisir ses chaussures", "chaussures"], "techniques-padel": ["De la volée à la bandeja", "volee"], "comptage-points-padel": ["Compter les points", "score"], "regles-padel": ["Les règles du padel", "piste"], "balles-padel": ["Quand changer ses balles ?", "balles"], "service-padel": ["Service valable ou faute ?", "service"], "echauffement-padel": ["S’échauffer en 10 minutes", "echauffement"], "raquette-debutant": ["Sa première raquette", "raquette"], "padel-ou-tennis": ["Padel ou tennis ?", "tennis"], "formes-raquette-padel": ["Ronde, goutte d’eau ou diamant ?", "formes"], "raquette-tendinite": ["Douleur au coude et raquette", "coude"], "sac-padel-debutant": ["Préparer son sac de padel", "sac"]};
+ const catalog={"louer-ou-acheter-raquette-padel": ["Louer ou acheter sa raquette ?", "raquette"], "surgrip-padel": ["Choisir et poser un surgrip", "formes"],"tactique-filet": ["Monter au filet à deux", "duo"], "chaussures-padel": ["Choisir ses chaussures", "chaussures"], "techniques-padel": ["De la volée à la bandeja", "volee"], "comptage-points-padel": ["Compter les points", "score"], "regles-padel": ["Les règles du padel", "piste"], "balles-padel": ["Quand changer ses balles ?", "balles"], "service-padel": ["Service valable ou faute ?", "service"], "echauffement-padel": ["S’échauffer en 10 minutes", "echauffement"], "raquette-debutant": ["Sa première raquette", "raquette"], "padel-ou-tennis": ["Padel ou tennis ?", "tennis"], "formes-raquette-padel": ["Ronde, goutte d’eau ou diamant ?", "formes"], "raquette-tendinite": ["Douleur au coude et raquette", "coude"], "sac-padel-debutant": ["Préparer son sac de padel", "sac"]};
  const $=(s,el=document)=>el.querySelector(s), all=(s,el=document)=>Array.from(el.querySelectorAll(s));
  const main=$('main'), slug=main.dataset.guide;
  const offline=!!document.querySelector('a[href="index.html"]') || location.pathname.endsWith('.html');
@@ -28,7 +28,7 @@
  function feature(id,title,target,after=false){
    const box=el('section','at-box');box.id=id;box.setAttribute('aria-label',title);
    box.append(el('div','at-kicker','À vous de jouer'),el(after && target.startsWith('#')?'h3':'h2','at-title',title));
-   const anchor=$(target);if(after)anchor.after(box);else anchor.before(box);
+   const anchor=$(target);if(anchor.id===id)anchor.removeAttribute('id');if(after)anchor.after(box);else anchor.before(box);
    const actions=$('.at-actions');
    if(actions && anchor.id!=='compteur')actions.prepend(link('Essayer l’outil ↓','#'+id));
    return box;
