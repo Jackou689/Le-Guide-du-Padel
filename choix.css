@@ -47,3 +47,49 @@
 #contenu .v35-duo a.v35-shop small{background:transparent;padding:0}
 @media(min-width:601px) and (max-width:740px){#contenu .v35-compare article{grid-template-columns:70px 1fr}#contenu .v35-compare article img{width:70px}}
 @media(max-width:480px){#contenu .v35-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#contenu .v35-steps button{padding:.45rem .22rem!important;font-size:.81rem!important}}
+
+/* Boutons du quiz et des guides matériel */
+#contenu :is(.quiz-next,.choix-liens){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;padding:0;margin:1rem 0}
+#contenu .choix-liens{margin:.8rem}
+#contenu .quiz-next a.at-link,#contenu .choix-liens a[href],#contenu #semelle>a.at-link{
+ display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;gap:.65rem;min-height:52px;padding:.8rem 1rem;margin:0;
+ background:#ecf5ff;border:1px solid #6491bd;border-radius:13px;
+ color:#093660!important;text-decoration:none!important;text-align:left;font:700 .95rem/1.35 var(--font-head);transition:background .16s ease;
+}
+#contenu .quiz-next a.at-link:first-child{background:#06366c;color:#fff!important;border-color:#1d6ba9}
+#contenu :is(.quiz-next,.choix-liens) a[href]::after,#contenu #semelle>a.at-link::after{content:'↓';font:700 1.25rem/1 system-ui;margin:0;color:inherit}
+#contenu .choix-liens a:not([href^="#"])::after{content:'→'}
+#contenu #semelle>a.at-link{margin-top:1rem}
+html[data-theme=dark] #contenu :is(.quiz-next,.choix-liens) a[href],html[data-theme=dark] #contenu #semelle>a.at-link{background:#11365a;border-color:#75b5e8;color:#f5fbff!important}
+html[data-theme=dark] #contenu .quiz-next a.at-link:first-child{background:#a5e0ff;color:#042449!important}
+#contenu :is(.quiz-next,.choix-liens) a[href]:hover,#contenu #semelle>a.at-link:hover{background:#d9f76a!important;color:#042449!important}
+#contenu :is(.quiz-next,.choix-liens,#fiche-essai,.proof-list) :focus-visible{outline:3px solid #1287cf;outline-offset:3px}
+#contenu :is(#comparatif-raquettes,#essai,#fiche-essai,.proof-list){scroll-margin-top:145px}
+#contenu .at-form .at-question{scroll-margin-top:180px}
+#contenu .at-offer .model-spec{display:block;color:var(--lgp-text);font:600 .93rem/1.55 var(--font-head);border-left:4px solid #98c129;padding-left:.6rem;margin:.5rem 0}
+#contenu .at-form .at-question:focus:not(:focus-visible){outline:none}
+#contenu .proof-list{padding:.75rem 1rem;border:1px solid var(--lgp-line);border-radius:14px;background:var(--lgp-surface);margin:1rem 0 1.5rem}
+#contenu .proof-list summary{cursor:pointer;min-height:44px;align-content:center;color:var(--lgp-text);font:600 1rem/1.4 var(--font-head)}
+#contenu .proof-list ul{padding:0;list-style:none;margin:0}
+#contenu .proof-list li{padding:.65rem 0;margin:0;border-top:1px solid var(--lgp-line)}
+#contenu .proof-list span,#contenu .proof-list p{display:block;font:400 .96rem/1.5 system-ui;color:var(--lgp-text);margin:.35rem 0}
+#contenu #fiche-essai:not(:empty){padding:clamp(14px,3vw,24px);background:var(--lgp-surface);border:1px solid var(--lgp-line);border-radius:18px;box-shadow:0 6px 20px #062e5910;margin-block:1.2rem}
+#contenu #fiche-essai h4{font:700 1.2rem/1.35 var(--font-head);margin:0;color:var(--lgp-text)}
+#contenu #fiche-essai p{font:400 1rem/1.5 system-ui!important;margin:.65rem 0 1rem!important}
+#contenu #fiche-essai .trial-row{display:flex;gap:.65rem;align-items:end;flex-wrap:wrap;margin:1rem 0}
+#contenu #fiche-essai label{display:block;min-width:0;font:600 .875rem/1.4 var(--font-head);color:var(--lgp-text)}
+#contenu #fiche-essai label:first-child{flex:1 1 152px}
+#contenu #fiche-essai label:not(:first-child){flex:0 0 104px}
+#contenu #fiche-essai [hidden]{display:none!important}
+#contenu #fiche-essai :is(input,select){background:var(--lgp-bg);color:var(--lgp-text);font:500 1rem/1.3 system-ui;min-height:48px;width:100%;border-radius:10px;border:1px solid #7295b9;padding:.55rem;margin-top:.3rem;box-sizing:border-box}
+#contenu .trial-result{font:600 1rem/1.5 system-ui;padding:1rem;background:#072952;border-radius:12px;color:#fff;border-left:5px solid #d5f86c}
+#contenu .trial-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-block:1rem}
+#contenu .trial-actions button{margin:0;font-size:.92rem;min-height:46px}
+#contenu .trial-actions button:not(:disabled):first-child{color:#052449!important;background:#d7f863}
+#contenu #fiche-essai small{display:block;font:400 .87rem/1.4 system-ui;color:var(--lgp-muted)}
+@media(max-width:600px){
+ #contenu .quiz-next,#contenu .choix-liens{grid-template-columns:1fr}
+ #contenu #fiche-essai label:first-child{flex-basis:100%}
+ #contenu #fiche-essai label:not(:first-child){flex:1 1 90px}
+ #contenu .trial-actions button{width:100%}
+}

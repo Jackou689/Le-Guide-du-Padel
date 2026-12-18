@@ -20,51 +20,69 @@
    return nav;
  }
  const panel=make('div','rv-panel court-panel');
- const head=make('div','court-head');
- const current=make('span','court-count');
- head.append(make('strong','','Sommaire'),current);
  const meter=make('progress','court-progress');
  meter.max=100;meter.setAttribute('aria-label','Progression dans le guide');
- const index=toc();
+ const index=toc(),mobile=toc();
  const directory=side.querySelector('.desktop-quick-nav');
- const all=button('court-more','Autres guides');
- all.setAttribute('aria-expanded','false');
- panel.append(head,meter,index);
- if(directory){
-   directory.id='court-directory';directory.hidden=true;
-   all.setAttribute('aria-controls',directory.id);
-   panel.append(all,directory);
-   all.addEventListener('click',()=>{
-     const show=directory.hidden;
-     directory.hidden=!show;index.hidden=show;
-     all.setAttribute('aria-expanded',String(show));
-     all.textContent=show?'Revenir au sommaire':'Autres guides';
-     head.firstChild.textContent=show?'Autres guides':'Sommaire';
-     current.hidden=show;
-     if(!show)reveal(index);
+ const quick=button('rv-quick','Sommaire');
+ const now=make('span','');quick.append(now);quick.hidden=true;
+ quick.setAttribute('aria-haspopup','dialog');
+ const popup=make('dialog','rv-dialog court-sheet');
+ popup.id='lecture-mobile';quick.setAttribute('aria-controls',popup.id);
+ popup.setAttribute('aria-label','Navigation du guide');
+ const close=button('rv-close','×');
+ close.setAttribute('aria-label','Fermer la navigation');
+ // Un même sélecteur pour les deux formats, avec des cibles et des identifiants distincts.
+ function navigation(container,list,dir,id){
+   const head=make('div','court-head');
+   head.setAttribute('role','group');head.setAttribute('aria-label','Afficher');
+   const summary=button('court-toc','Sommaire');
+   const count=make('span','court-count');summary.append(count);
+   const more=button('court-more',dir.querySelectorAll('.lgp-gl').length+' guides');
+   list.id='chapitres-'+id;summary.setAttribute('aria-controls',list.id);
+   dir.id='guides-'+id;more.setAttribute('aria-controls',dir.id);
+   dir.setAttribute('role','navigation');dir.setAttribute('aria-label','Tous les guides');
+   head.append(summary,more);
+   container.append(head);
+   if(container===panel)container.append(meter);
+   else head.append(close);
+   container.append(list,dir);
+   function select(other){
+     dir.hidden=!other;list.hidden=other;
+     more.setAttribute('aria-pressed',String(other));
+     summary.setAttribute('aria-pressed',String(!other));
+     container.classList.toggle('show-guides',other);
+     reveal(other?dir:list);
+   }
+   more.addEventListener('click',()=>select(true));
+   summary.addEventListener('click',()=>select(false));
+   container.addEventListener('keydown',e=>{
+     if(e.key==='Escape'&&!dir.hidden){e.preventDefault();select(false);summary.focus()}
    });
-   panel.addEventListener('keydown',e=>{if(e.key==='Escape'&&!directory.hidden){all.click();all.focus()}});
+   select(false);
+   return {count,select};
  }
- const opinion=button('court-feedback','Une idée ou un souci ?');
+ // Les catégories restent au même niveau que les autres rubriques du guide.
+ for(const group of directory.querySelectorAll('.lgp-side-group')){
+   group.replaceWith(make('h2','lgp-side-group',group.textContent));
+ }
+ const other=make('nav','mobile-guides');
+ for(const row of directory.children){if(!row.matches('.lgp-side-title'))other.append(row.cloneNode(true))}
+ const desktopUI=navigation(panel,index,directory,'large');
+ const mobileUI=navigation(popup,mobile,other,'mobile');
+ const opinion=button('court-feedback','Donner mon avis');
  opinion.dataset.avis='';panel.append(opinion);
  side.prepend(panel);
- const quick=button('rv-quick','Sommaire');
- const now=make('span','');quick.append(now);quick.hidden=true;quick.setAttribute('aria-haspopup','dialog');
- const popup=make('dialog','rv-dialog court-sheet');
- popup.setAttribute('aria-label','Sommaire de l’article');
- const close=button('rv-close','Fermer ×');
- const mobile=toc();
- popup.append(make('strong','rv-heading','Sommaire'),close,mobile);
  document.body.append(quick,popup);
  const sets=[inline,index,mobile].map(links);
- let active=-1,frame=0;
+ let active=-2,frame=0;
  function reveal(list){
    const a=list.querySelector('[aria-current]');
    if(!a||!list.clientHeight)return;
    const box=list.getBoundingClientRect(),r=a.getBoundingClientRect();
    if(r.top<box.top||r.bottom>box.bottom)list.scrollTop+=r.top-box.top-(list.clientHeight-r.height)/2;
  }
- quick.addEventListener('click',()=>{popup.showModal();reveal(mobile)});
+ quick.addEventListener('click',()=>{mobileUI.select(false);popup.showModal();reveal(mobile)});
  close.addEventListener('click',()=>popup.close());
  popup.addEventListener('click',e=>{if(e.target.closest('a')||(e.target===popup&&e.clientY<popup.getBoundingClientRect().top))popup.close()});
  function refresh(){
@@ -75,16 +93,18 @@
    const compact=score&&innerHeight<=680&&score.top<innerHeight&&score.bottom>110;
    quick.hidden=wide.matches||compact||plan.getBoundingClientRect().bottom>132||rect.bottom<innerHeight*.45;
    const limit=Math.min(innerHeight*.44,200);
-   let next=0;
+   let next=-1;
    sections.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=Math.max(155,limit))next=i});
+   quick.hidden=quick.hidden||next<0;
    if(next!==active){
      active=next;
-     now.textContent=sets[1][active].textContent+'  ›';
-     current.textContent=(active+1)+' / '+sections.length;
+     now.textContent=active<0?'':sets[1][active].textContent;
+     desktopUI.count.textContent=mobileUI.count.textContent=active<0?String(sections.length):(active+1)+'/'+sections.length;
+     for(const ui of [desktopUI,mobileUI])ui.count.parentElement.setAttribute('aria-label','Sommaire, '+(active<0?sections.length+' sections':'section '+(active+1)+' sur '+sections.length));
      for(const group of sets)group.forEach((a,i)=>{
        if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
      });
-     if(wide.matches)reveal(index);
+     if(active<0)index.scrollTop=0;else if(wide.matches)reveal(index);else if(popup.open)reveal(mobile);
    }
  }
  function queue(){if(!frame)frame=requestAnimationFrame(refresh)}
