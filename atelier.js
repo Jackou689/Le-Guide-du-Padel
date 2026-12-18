@@ -1,7 +1,7 @@
 /* Tout le guide reste lisible quand les outils ou le stockage sont indisponibles. */
 (() => {
  'use strict';
- const catalog={"louer-ou-acheter-raquette-padel": ["Louer ou acheter sa raquette ?", "raquette"], "surgrip-padel": ["Choisir et poser un surgrip", "formes"],"tactique-filet": ["Monter au filet à deux", "duo"], "chaussures-padel": ["Choisir ses chaussures", "chaussures"], "techniques-padel": ["De la volée à la bandeja", "volee"], "comptage-points-padel": ["Compter les points", "score"], "regles-padel": ["Les règles du padel", "piste"], "balles-padel": ["Quand changer ses balles ?", "balles"], "service-padel": ["Service valable ou faute ?", "service"], "echauffement-padel": ["S’échauffer en 10 minutes", "echauffement"], "raquette-debutant": ["Sa première raquette", "raquette"], "padel-ou-tennis": ["Padel ou tennis ?", "tennis"], "formes-raquette-padel": ["Ronde, goutte d’eau ou diamant ?", "formes"], "raquette-tendinite": ["Douleur au coude et raquette", "coude"], "sac-padel-debutant": ["Préparer son sac de padel", "sac"]};
+ const catalog={"louer-ou-acheter-raquette-padel": ["Louer ou acheter sa raquette ?", "raquette"], "surgrip-padel": ["Choisir et poser un surgrip", "formes"], "tactique-filet": ["Monter au filet à deux", "duo"], "chaussures-padel": ["Choisir ses chaussures de padel", "chaussures"], "techniques-padel": ["Les coups du padel en images", "volee"], "comptage-points-padel": ["Compter les points au padel", "score"], "regles-padel": ["Les règles du premier match", "piste"], "balles-padel": ["Choisir et changer ses balles", "balles"], "service-padel": ["Servir au padel sans faire faute", "service"], "echauffement-padel": ["S’échauffer en 10 minutes", "echauffement"], "raquette-debutant": ["Choisir sa première raquette", "raquette"], "padel-ou-tennis": ["Padel ou tennis ?", "tennis"], "formes-raquette-padel": ["Comparer les formes de raquette", "formes"], "raquette-tendinite": ["Raquette et douleur au coude", "coude"], "sac-padel-debutant": ["Préparer son sac de padel", "sac"]};
  const $=(s,el=document)=>el.querySelector(s), all=(s,el=document)=>Array.from(el.querySelectorAll(s));
  const main=$('main'), slug=main.dataset.guide;
  const offline=!!document.querySelector('a[href="index.html"]') || location.pathname.endsWith('.html');
@@ -30,7 +30,10 @@
    box.append(el('div','at-kicker','À vous de jouer'),el(after && target.startsWith('#')?'h3':'h2','at-title',title));
    const anchor=$(target);if(anchor.id===id)anchor.removeAttribute('id');if(after)anchor.after(box);else anchor.before(box);
    const actions=$('.at-actions');
-   if(actions && anchor.id!=='compteur')actions.prepend(link('Essayer l’outil ↓','#'+id));
+   if(actions && anchor.id!=='compteur')actions.prepend(link(({
+     'choisir-raquette':'Faire le quiz raquette',semelle:'Trouver ma semelle',minuteur:'Ouvrir le minuteur',gestes:'Voir les gestes en images',
+     'terrain-interactif':slug==='tactique-filet'?'Simuler le placement':slug==='service-padel'?'Tester le service':'Tester les rebonds'
+   }[id]||title)+' ↓','#'+id));
    return box;
  }
  function selectRow(box,labels,choose){
@@ -118,21 +121,111 @@
  function disclosure(){
    return el('small','','En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Sélection sur fiches, sans essai sur piste. Vérifiez le modèle, le prix et la disponibilité sur Amazon.fr.');
  }
- function offer(model,why,keywords,source){
+ function offer(model,why,keywords,source,spec){
    const card=el('div','at-offer');
    const dest=new URL('https://www.amazon.fr/s');
    dest.search=new URLSearchParams({k:keywords,i:'sports',tag:'leguidedupade-21'});
    const shop=link('Chercher sur Amazon.fr ↗',dest.href);
    shop.setAttribute('aria-label','Chercher sur Amazon.fr – '+model+' (lien affilié, nouvel onglet)');
    shop.target='_blank';shop.rel='sponsored nofollow noopener';
-   card.append(el('strong','',model),el('p','',why),shop);
+   card.append(el('strong','',model));
+   if(spec)card.append(el('span','model-spec',spec));
+   card.append(el('p','',why),shop);
    if(source){
-     const manufacturer=link('Consulter le site du fabricant ↗',source);
+     const manufacturer=link('Fiche du fabricant ↗',source);
+     manufacturer.setAttribute('aria-label','Fiche du fabricant – '+model+' (nouvel onglet)');
      manufacturer.target='_blank';manufacturer.rel='noopener';card.append(manufacturer);
    }
    return card;
  }
+ function trial(){
+   const block=$('#fiche-essai');
+   if(!block)return ()=>{};
+   const head=el('h4','','Votre essai en dix balles');
+   const help=el('p','','Pour chaque raquette, notez combien de balles sur cinq ont atteint la cible. Vous pouvez changer les noms.');
+   const rows=[],result=el('div','trial-result');
+   result.setAttribute('role','status');
+   const note=el('small','','Ces résultats disparaissent à la fermeture ou au rechargement de la page.');
+   const controls=el('div','trial-actions');
+   const clear=el('button','at-btn','Effacer les scores');clear.type='button';
+   let pair=null;
+   const use=btn('Utiliser les modèles du quiz',()=>{fill();update()});
+   use.hidden=true;
+   const repeat=btn('Rejouer en ordre inverse',()=>{
+     rows.forEach(row=>row.extra.hidden=false);
+     repeat.hidden=true;
+     instructions.hidden=false;
+     rows[1].scores[1].focus();
+     update();
+   });
+   const instructions=el('p','','Pour la deuxième série, commencez par B et terminez par A.');
+   instructions.hidden=true;
+   function fill(){
+     rows.forEach((row,i)=>row.name.value=pair[i]);
+     use.hidden=true;
+   }
+   function update(){
+     const values=rows.flatMap(row=>row.scores.map(s=>s.value));
+     const empty=values.every(v=>v==='');
+     clear.disabled=empty;
+     use.disabled=!empty;
+     const [a,c,b,d]=values;
+     const first=a!==''&&b!=='';
+     repeat.disabled=!first;
+     let verdict='Indiquez les deux scores pour les comparer.';
+     if(first){
+       const diff=a-b;
+       verdict=diff===0?'Égalité sur la cible. Comparez la facilité à préparer le coup suivant.':'La raquette '+(diff>0?'A':'B')+' a placé '+Math.abs(diff)+' balle'+(Math.abs(diff)>1?'s':'')+' de plus dans la cible. Vérifiez ce résultat en inversant l’ordre.';
+       if(repeat.hidden){
+         if(c===''||d==='')verdict='Deuxième série en cours. Jouez cinq balles avec B, puis cinq avec A.';
+         else {
+           const delta=c-d;
+           const totals='A · '+(+a + +c)+'/10   /   B · '+(+b + +d)+'/10. ';
+           verdict=totals+(diff*delta<0?'Le résultat s’inverse. Ces deux séries ne suffisent pas à départager les raquettes.':diff*delta===0?'Au moins une égalité. Comparez aussi le confort et la vitesse de préparation.':'La raquette '+(diff>0?'A':'B')+' a été plus précise sur les deux séries. Vérifiez que vous êtes aussi à l’aise à la volée.');
+         }
+       }
+     }
+     result.textContent=verdict;
+   }
+   function score(letter,n){
+     const caption=n===1?'Cible sur 5':'2ᵉ série sur 5';
+     const label=el('label','',caption);
+     const select=el('select');
+     select.setAttribute('aria-label',caption+', raquette '+letter+', série '+n+', balles dans la cible');
+     select.append(new Option('—',''));
+     for(let i=0;i<6;i++)select.append(new Option(i+' / 5',String(i)));
+     select.onchange=update;
+     label.append(select);
+     return label;
+   }
+   block.append(head,help,instructions);
+   for(const letter of ['A','B']){
+     const field=el('div','trial-row');
+     const title=el('label','','Raquette '+letter);
+     const name=el('input');name.type='text';name.placeholder='Modèle '+letter;name.maxLength=55;name.autocomplete='off';
+     title.append(name);
+     const first=score(letter,1),extra=score(letter,2);
+     extra.hidden=true;
+     rows.push({name,extra,scores:[$('select',first),$('select',extra)]});
+     name.oninput=()=>{use.hidden=!pair};
+     field.append(title,first,extra);block.append(field);
+   }
+   clear.onclick=()=>{
+     rows.forEach(row=>{row.scores.forEach(s=>s.value='');row.extra.hidden=true});
+     repeat.hidden=false;instructions.hidden=true;update();rows[0].scores[0].focus();
+   };
+   controls.append(repeat,clear,use);block.append(result,controls,note);update();
+   return names=>{
+     const auto=rows.every((r,i)=>!r.name.value.trim()||r.name.value===pair?.[i])&&clear.disabled;
+     pair=names;
+     if(auto)fill();
+     else use.hidden=rows.every((r,i)=>r.name.value===pair[i]);
+     update();
+   };
+ }
+
  function racket(){
+   const assignTrial=trial();
    const box=feature('choisir-raquette','Quelle raquette essayer ?', '.choix-guide',true);
    const questions=[
      ['À quelle fréquence jouez-vous ?','Une première séance','De temps en temps','Chaque semaine'],
@@ -148,12 +241,37 @@
      if(step===questions.length){
        const [freq,skill,game,budget]=choice;
        const models={
-         drive:['adidas Drive Blue 2026','Sa forme ronde aide à centrer la balle. À essayer pour enchaîner des retours réguliers.','https://allforpadel.com/en/padel-rackets/7490-padel-racket-adidas-drive-blue-2026-8435739406021.html'],
-         rocket:['Dunlop Rocket Ultra','Sa zone de frappe large laisse de la marge sur les balles décentrées.','https://us.dunlopsports.com/rocket-ultra-padel/RUP22.html'],
-         counter:['Babolat Counter Origin','Pour ralentir le jeu et viser une zone précise depuis le fond du court.','https://www.babolat.com/fr/counter-origin/150154.html'],
-         air:['Babolat Air Origin','Facile à déplacer pour alterner défense et volées rapides au filet.','https://www.babolat.com/fr/air-origin/150153.html'],
-         veron:['Babolat Air Veron 2.6','À tester si vous attaquez déjà régulièrement au filet et centrez bien vos frappes.','https://www.babolat.com/fr/air-veron-2.6/150180.html']
-       };
+  "drive": [
+    "adidas Drive Blue 2026",
+    "Ronde · 360 à 375 g · équilibre neutre",
+    "Essayez cinq retours de suite. Si la tête arrive tard, pesez la raquette prêtée et comparez avec un exemplaire plus léger.",
+    "https://allforpadel.com/en/padel-rackets/7490-padel-racket-adidas-drive-blue-2026-8435739406021.html"
+  ],
+  "rocket": [
+    "Dunlop Rocket Ultra",
+    "Ronde · 365 g · équilibre moyen",
+    "Dunlop annonce une zone de frappe large. Sur les retours décentrés, vérifiez si vous gardez la direction voulue.",
+    "https://us.dunlopsports.com/rocket-ultra-padel/10325876.html"
+  ],
+  "counter": [
+    "Babolat Counter Origin",
+    "Ronde · 355 ± 10 g · équilibre en manche",
+    "Pour travailler la régularité, visez le même carré en fond de piste. Observez la dispersion sur les frappes décentrées.",
+    "https://www.babolat.com/fr/counter-origin/150154.html"
+  ],
+  "air": [
+    "Babolat Air Origin",
+    "Goutte d’eau · 345 ± 10 g · équilibre neutre",
+    "Enchaînez un revers et une volée. Vérifiez si vous pouvez ramener le cadre devant vous à temps.",
+    "https://www.babolat.com/fr/air-origin/150153.html"
+  ],
+  "veron": [
+    "Babolat Air Veron 2.6",
+    "Goutte d’eau · 355 ± 10 g · équilibre neutre",
+    "Si vos attaques sont déjà régulières, comparez deux volées rapides avec l’Air Origin. Leurs plages de poids se recoupent.",
+    "https://www.babolat.com/fr/air-veron-2.6/150180.html"
+  ]
+};
        const control=skill===0 || game===0;
        const attack=skill===2 && freq===2 && game===2 && budget===2;
        const pair=budget===0?(control?['drive','rocket']:['rocket','drive']):
@@ -163,13 +281,18 @@
        const feel=['Cherchez à remettre cinq retours de suite dans le terrain.','Alternez une défense basse et une volée pour comparer les deux modèles.','Au filet, vérifiez que vous préparez encore assez vite après une première attaque.'][game];
        const price=['Sous 90 €, vérifiez le prix final. Si les deux modèles dépassent votre budget, cherchez une ancienne collection ou empruntez au club.','Entre 90 et 180 €, gardez le modèle le plus facile à jouer, même s’il coûte moins cher.','Vous pouvez dépasser 180 €, mais montez en gamme seulement si le test est concluant.'][budget];
        const level=['Pour vos premiers matchs, privilégiez une zone de frappe large.','Pour jouer de temps en temps, visez une prise en main immédiate.','Pour votre séance hebdomadaire, comparez avec votre raquette habituelle.'][freq];
-       form.append(el('div','at-kicker','Votre sélection'),heading,el('p','',level+' '+(skill===0?'Vérifiez d’abord que les coups décentrés restent jouables. ':feel+' ')+price),disclosure());
+       heading.textContent='Votre sélection · '+heading.textContent;
+       form.append(heading,el('p','',level+' '+(skill===0?'Vérifiez d’abord que les coups décentrés restent jouables. ':feel+' ')+price),disclosure());
+       assignTrial(pair.map(key=>models[key][0]));
+       const actions=el('div','quiz-next');
+       actions.append(link('Voir 4 autres gammes','#comparatif-raquettes'),link('Tester les 2 raquettes','#essai'));
+       heading.after(actions);
        pair.forEach((key,i)=>{
-         const [name,why,source]=models[key];
-         form.append(el('div','at-kicker',i?'À comparer':'À essayer en premier'),offer(name,why,'raquette padel '+name,source));
+         const [name,spec,why,source]=models[key];
+         form.append(el('div','at-kicker',i?'À comparer':'À essayer en premier'),offer(name,why,'raquette padel '+name,source,spec));
        });
        form.append(
-          link('Faire le test en dix balles →','#essai'),link('Comparer quatre gammes →','#comparatif-raquettes'),back,btn('Recommencer',()=>{step=0;choice.length=0;draw(true)}));
+          actions.cloneNode(true),back,btn('Recommencer',()=>{step=0;choice.length=0;draw(true)}));
      }else{
        const [title,...labels]=questions[step];
        const field=el('fieldset');const legend=el('legend','',title);field.append(legend);
@@ -182,7 +305,12 @@
        const next=el('button','at-btn primary',step===questions.length-1?'Voir mes deux modèles':'Continuer →');next.type='submit';
        if(step)form.append(back);form.append(next);
      }
-     if(focus)heading.focus();
+     if(focus){
+       heading.focus({preventScroll:true});
+       if(heading.getBoundingClientRect().top<125 || heading.getBoundingClientRect().top>innerHeight*.35 || step===questions.length){
+         heading.scrollIntoView({block:'start',behavior:'instant'});
+       }
+     }
    }
    form.onsubmit=e=>{e.preventDefault();if(step<questions.length){step++;draw(true)}};draw(false);
  }
@@ -190,17 +318,32 @@
    const box=feature('semelle','Sur quelle piste jouez-vous ?', '.choix-guide');
    const result=status(),rows=all('.choix-guide tbody tr'),pick=el('div');
    const options=[
-     ['ASICS GEL-DEDICATE 8 CLAY','Sur le sable, regardez la semelle sous l’avant-pied et vérifiez les chevrons. Choisissez bien la version Clay.','https://outlet.asics.com/fr/fr-fr/gel-dedicate-8-clay/p/1042A255-402.html'],
-     ['K-Swiss Receiver V Omni','Vérifiez la mention Omni et les petits picots sur la photo de la semelle. Demandez au club si cette accroche convient à son gazon.','https://kswiss.eu/products/07394-177-m'],
-     ['Bullpadel Neuron 26I','Son dessin hybride est une piste si vous changez de club. Essayez un freinage latéral et vérifiez que le talon reste en place.','https://www.bullpadel.com/fr/6700-zapatilla-bullpadel-neuron-26i-lava.html']
-   ];
+  [
+    "ASICS GEL-DEDICATE 8 CLAY",
+    "Version Clay · tennis sur terre battue · 1042A255-402",
+    "Cette fiche présente la version femme. Si votre piste est sablée, vérifiez les chevrons sous la paire proposée et demandez au club si ce profil convient.",
+    "https://outlet.asics.com/fr/fr-fr/gel-dedicate-8-clay/p/1042A255-402.html"
+  ],
+  [
+    "K-Swiss Receiver V Omni",
+    "Version Omni · semelle en caoutchouc · 07394-177-M",
+    "La fiche ne précise pas la profondeur des picots. Vérifiez la photo du dessous et demandez au club quelle accroche convient à son gazon.",
+    "https://kswiss.eu/products/07394-177-m?variant=41630038327484"
+  ],
+  [
+    "Bullpadel Neuron 26I",
+    "Version Lava · semelle hybride · chevrons multidirectionnels",
+    "Bullpadel recommande notamment cette semelle sur les pistes peu sablées. Si vous changez de club, comparez le freinage avec votre paire actuelle sur chaque surface.",
+    "https://www.bullpadel.com/fr/6700-zapatilla-bullpadel-neuron-26i-lava.html"
+  ]
+];
    selectRow(box,['Sable visible','Peu de sable','Pistes variées'],i=>{
      rows.forEach((r,j)=>r.classList.toggle('at-selected',i===j));
-     const [model,why,source]=options[i];
-     pick.replaceChildren(offer(model,why,'chaussures '+model,source));
+     const [model,spec,why,source]=options[i];
+     pick.replaceChildren(offer(model,why,'chaussures '+model,source,spec));
      result.textContent=rows[i].cells[1].textContent+' — '+['Essayez les chevrons sur le sable.','Comparez les picots sur un gazon peu sablé.','Comparez le motif hybride à votre semelle actuelle.'][i];
    });
-   box.append(result,disclosure(),pick,link('Vérifier sa pointure →','#guide-section-fit'));
+   box.append(result,disclosure(),pick,link('Vérifier ma pointure','#guide-section-fit'));
  }
  function bag(){
    const checklist=$('#checklist'),checks=all('input[type=checkbox]',checklist),count=status(),bar=el('progress'),meta=el('div','at-bag');
