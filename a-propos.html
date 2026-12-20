@@ -37,8 +37,7 @@
 <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
 <link as="font" crossorigin="" href="/fonts/poppins-700.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin="" href="/fonts/poppins-500.woff2" rel="preload" type="font/woff2"/>
 
-<script data-seo-schema="lot-5" type="application/ld+json">
-{
+<script data-seo-schema="lot-5" type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -68,7 +67,7 @@
       ]
     },
     {
-      "@type": "WebPage",
+      "@type": "AboutPage",
       "@id": "https://leguidedupadel.fr/a-propos#webpage",
       "url": "https://leguidedupadel.fr/a-propos",
       "name": "À propos du Guide du Padel",
@@ -85,11 +84,25 @@
         "url": "https://leguidedupadel.fr/images/og-le-guide-du-padel.jpg",
         "width": 1200,
         "height": 630
-      }
+      },
+      "about": [
+        {
+          "@id": "https://leguidedupadel.fr/#organization",
+          "@type": "Organization",
+          "name": "Le Guide du Padel",
+          "url": "https://leguidedupadel.fr/"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://leguidedupadel.fr/a-propos#editeur",
+          "name": "Jack Bdewi",
+          "url": "https://leguidedupadel.fr/a-propos#editeur",
+          "jobTitle": "Éditeur du Guide du Padel"
+        }
+      ]
     }
   ]
-}
-    </script>
+}</script>
 
 <script>if (!/^(?:www\.)?leguidedupadel\.fr$/.test(location.hostname)) {const meta = document.querySelector('meta[name="robots"]');if (meta) meta.content = "noindex, nofollow";}</script>
 <script defer src="/consentement.js"></script>
@@ -125,12 +138,13 @@
 </nav>
 <main id="contenu" tabindex="-1" class="page-simple">
 <h1>À propos du Guide du Padel</h1>
-<p>Le Guide du Padel est un site indépendant édité par Jack Bdewi. Il s’adresse aux joueurs qui découvrent la piste et à ceux qui veulent progresser en double.</p>
+<p id="editeur">Le Guide du Padel est un site indépendant édité par <strong>Jack Bdewi</strong>. Il s’adresse aux joueurs qui découvrent la piste et à ceux qui veulent progresser en double.</p>
 <h2>Avant, pendant et après une partie</h2>
 <p>Avant de réserver, comparez <a href="/padel-ou-tennis">le padel et le tennis</a>. À quatre sur la piste, le <a href="/comptage-points-padel#compteur">compteur</a> suit le score et peut vous indiquer qui sert. Après le match, reprenez un point litigieux avec les <a href="/service-padel#arbitrage">cinq situations de service</a>.</p>
 <h2>Indépendance et affiliation</h2>
 <p>Certains liens vers Amazon peuvent financer une partie des frais du site lorsque vous réalisez un achat, sans surcoût pour vous. Les sélections de matériel s’appuient sur les caractéristiques disponibles. Les exercices d’essai vous permettent de comparer les modèles vous-même. Une illustration générée par IA ne constitue pas une preuve de test du produit.</p>
-<h2 id="methode-editoriale">Méthode éditoriale et corrections</h2><p>Les guides sont relus et peuvent être actualisés lorsque les règles, les références techniques ou les informations produits évoluent. Les articles de règlement renvoient aux documents de la Fédération internationale de padel ou de la Fédération française de tennis. Les conseils de pratique et les recommandations de matériel sont présentés à part des règles officielles.</p><ul><li><strong>Règles et chiffres</strong> — Nous renvoyons au règlement applicable et donnons sa date et les numéros de règle lorsqu’ils aident à lever un doute.</li><li><strong>Caractéristiques du matériel</strong> — Pour une référence précise, consultez la fiche du fabricant. Les poids et dimensions indiqués sont des caractéristiques déclarées, sauf lorsqu’un protocole de mesure est décrit.</li><li><strong>Exercices</strong> — Nous proposons des repères à essayer sur le terrain, avec des objectifs que vous pouvez compter et adapter à votre niveau.</li><li><strong>Affiliation</strong> — Les pages qui contiennent des liens rémunérés le signalent à proximité des recommandations.</li></ul><p> Les recommandations de matériel restent générales : disponibilité, caractéristiques et sensations peuvent varier.</p><p>Pour signaler une erreur factuelle, une information devenue obsolète ou un lien défectueux, écrivez à <a href="mailto:contact@leguidedupadel.fr">contact@leguidedupadel.fr</a>. Une correction utile est intégrée dès vérification.</p><div class="back-link-container">
+<h2 id="methode-editoriale">Méthode éditoriale et corrections</h2><p>La rédaction signe les articles sous le nom collectif <strong>Le Guide du Padel</strong>. Jack Bdewi est l’éditeur du site. La signature collective ne vaut ni validation médicale ni certification d’un entraîneur.</p>
+<p>Un exemple de calcul sert à refaire les opérations avec vos propres chiffres. Pour les relevés de prix, nous indiquons le nombre de clubs, la date de consultation, la durée de jeu et ce que le tarif inclut. Sur le matériel, nous distinguons les caractéristiques annoncées, les exercices à faire soi-même et les résultats effectivement mesurés.</p><p>Notre <a href="/louer-ou-acheter-raquette-padel#prix-90-minutes">baromètre trimestriel de 100 clubs</a> distingue le prix par joueur, la réservation d’une piste entière et la location du matériel. Nous publions uniquement les résultats d’ensemble et conservons les grilles individuelles en interne. Pour signaler une correction, joignez un lien vers la grille publique et précisez la durée, l’horaire, les réductions et les éventuels frais ajoutés à la réservation. Pensez à masquer vos données personnelles.</p><p>Les guides sont relus et peuvent être actualisés lorsque les règles, les références techniques ou les informations produits évoluent. Les articles de règlement renvoient aux documents de la Fédération internationale de padel ou de la Fédération française de tennis. Les conseils de pratique et les recommandations de matériel sont présentés à part des règles officielles.</p><ul><li><strong>Règles et chiffres</strong> — Nous renvoyons au règlement applicable et donnons sa date et les numéros de règle lorsqu’ils aident à lever un doute.</li><li><strong>Caractéristiques du matériel</strong> — Pour une référence précise, consultez la fiche du fabricant. Les poids et dimensions indiqués sont des caractéristiques déclarées, sauf lorsqu’un protocole de mesure est décrit.</li><li><strong>Exercices</strong> — Nous proposons des repères à essayer sur le terrain, avec des objectifs que vous pouvez compter et adapter à votre niveau.</li><li><strong>Affiliation</strong> — Les pages qui contiennent des liens rémunérés le signalent à proximité des recommandations.</li></ul><p> Les recommandations de matériel restent générales : disponibilité, caractéristiques et sensations peuvent varier.</p><p>Pour signaler une erreur factuelle, une information devenue obsolète ou un lien défectueux, écrivez à <a href="mailto:contact@leguidedupadel.fr">contact@leguidedupadel.fr</a>. Indiquez le guide, le passage concerné et, si possible, la source à consulter. Une correction utile est intégrée dès vérification.</p><div class="back-link-container">
 <a class="back-link" href="/">← Retour aux articles</a>
 </div>
 </main>
