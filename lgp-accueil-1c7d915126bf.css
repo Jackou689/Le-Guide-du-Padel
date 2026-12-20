@@ -1201,3 +1201,9 @@ html body main#contenu.article-content h1:not(:has(.rv-sub)){font-size:clamp(1.9
 .lgp-menu a[aria-current=page]{box-shadow:inset 4px 0 #92c625;background:var(--nav-fill);border-radius:8px;padding-left:13px}
 body :is(.court-panel,.court-sheet) [hidden]{display:none!important}}
 .az-list .az-slot{aspect-ratio:2.05}@media(max-width:700px){.az-list .az-slot{aspect-ratio:1.78}}.lgp-footer .az-slot{display:block;height:56px;margin-bottom:12px}
+/* Un accès direct aux outils, après les trois parcours de découverte. */
+.lgp-home .acces-jeu{display:flex;align-items:center;justify-content:center;gap:8px clamp(18px,3.8vw,60px);padding-top:clamp(12px,1.8vw,25px);flex-wrap:wrap}
+.lgp-home .acces-jeu a{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;text-wrap:balance;color:var(--sky34);font:700 clamp(.94rem,1.28vw,1.14rem)/1.35 var(--font-head);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.lgp-home .acces-jeu a:hover{color:var(--ink34);text-decoration-thickness:2px}
+.lgp-home .acces-jeu a:focus-visible{outline:3px solid var(--sky34);outline-offset:2px;border-radius:4px}
+@media(max-width:850px){.lgp-home .acces-jeu{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.lgp-home .acces-jeu a{font-size:clamp(.86rem,3.8vw,.98rem)}}
