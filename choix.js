@@ -6,7 +6,15 @@
    const out=calc.querySelector('.v35-result');
    const currency=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
    const euros=x=>currency.format(x/100);
+   const preset=calc.querySelector('#tarif-exemple');
+   const copy=calc.querySelector('#copier-bilan');
+   const status=calc.querySelector('#etat-copie');
+   const fallback=calc.querySelector('#texte-bilan');
+   const next=calc.querySelector('#suite-calcul');
+   let summary='';
    function update(){
+     status.textContent='';fallback.hidden=true;fallback.value='';
+     copy.disabled=true;next.hidden=true;summary='';
      if(fields.some(i=>!i.value||!i.validity.valid)){
        out.textContent='Saisissez trois montants positifs ou nuls et au moins une partie entière (maximum 10 000).';return;
      }
@@ -17,12 +25,40 @@
      const cost=document.createElement('p');
      cost.textContent='Location '+euros(rent)+' contre '+euros(buy)+' à l’achat, entretien inclus. Par partie, cela donne '+euros(fee)+' contre '+euros(buy/n)+'.';
      const threshold=document.createElement('span');
-     const at=Math.floor(buy/fee)+1;
+     const at=fee?Math.floor(buy/fee)+1:0;
      threshold.textContent=fee===0?(buy===0?'Les deux options sont gratuites.':'Le prêt gratuit reste moins cher.'):(buy>0&&buy%fee===0?'Égalité après '+buy/fee+' partie'+(buy===fee?'':'s')+'. ':'')+'L’achat coûte moins cher dès la '+(at===1?'première':at+'ᵉ')+' partie.';
      out.replaceChildren(title,cost,threshold);
+     const action=next.querySelector('a');
+     const ready=buy<rent;
+     action.hash=ready?'choisir-raquette':'essai';
+     action.textContent=ready?'Choisir deux modèles à essayer →':'Comparer deux raquettes prêtées →';
+     next.hidden=false;copy.disabled=false;
+     summary='Padel · '+n+(n===1?' partie':' parties')+' à '+euros(fee)+' de location. '+cost.textContent+' '+threshold.textContent+' https://leguidedupadel.fr/louer-ou-acheter-raquette-padel#guide-section-1';
    }
-   fields.forEach(i=>i.addEventListener('input',update));
-   calc.querySelector('button').onclick=()=>{fields.forEach(i=>i.value=i.defaultValue);update()};
+   fields.forEach((field,index)=>field.addEventListener('input',()=>{
+     if(index===0)preset.value='';
+     update();
+   }));
+   preset.onchange=()=>{
+     if(preset.value)fields[0].value=preset.value;
+     else fields[0].focus();
+     update();
+   };
+   calc.querySelector('button').onclick=()=>{
+     preset.value='';fields.forEach(i=>i.value=i.defaultValue);update();
+   };
+   copy.onclick=async()=>{
+     const current=summary;
+     if(!current)return;
+     try{
+       await navigator.clipboard.writeText(current);
+       if(summary===current){status.textContent='Calcul copié.';fallback.hidden=true}
+     }catch{
+       if(summary!==current)return;
+       status.textContent='Copiez le texte sélectionné.';
+       fallback.value=current;fallback.hidden=false;fallback.focus();fallback.select();
+     }
+   };
    calc.hidden=false;update();
  }
  const wrap=document.getElementById('pose-surgrip');

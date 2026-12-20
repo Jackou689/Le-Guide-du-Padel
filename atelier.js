@@ -132,8 +132,9 @@
    if(spec)card.append(el('span','model-spec',spec));
    card.append(el('p','',why),shop);
    if(source){
-     const manufacturer=link('Fiche du fabricant ↗',source);
-     manufacturer.setAttribute('aria-label','Fiche du fabricant – '+model+' (nouvel onglet)');
+     const label=source.includes('/collections/')?'Catalogue du fabricant':'Fiche du fabricant';
+     const manufacturer=link(label+' ↗',source);
+     manufacturer.setAttribute('aria-label',label+' – '+model+' (nouvel onglet)');
      manufacturer.target='_blank';manufacturer.rel='noopener';card.append(manufacturer);
    }
    return card;
@@ -327,8 +328,8 @@
   [
     "K-Swiss Receiver V Omni",
     "Version Omni · semelle en caoutchouc · 07394-177-M",
-    "La fiche ne précise pas la profondeur des picots. Vérifiez la photo du dessous et demandez au club quelle accroche convient à son gazon.",
-    "https://kswiss.eu/products/07394-177-m?variant=41630038327484"
+    "La fiche renvoie au catalogue. Recherchez la référence complète. Vérifiez la photo du dessous et demandez au club quelle accroche convient à son gazon.",
+    "https://kswiss.eu/collections/mens-footwear-tennis"
   ],
   [
     "Bullpadel Neuron 26I",
