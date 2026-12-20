@@ -1,7 +1,7 @@
 /* Tout le guide reste lisible quand les outils ou le stockage sont indisponibles. */
 (() => {
  'use strict';
- const catalog={"louer-ou-acheter-raquette-padel": ["Louer ou acheter sa raquette ?", "raquette"], "surgrip-padel": ["Choisir et poser un surgrip", "formes"], "tactique-filet": ["Monter au filet à deux", "duo"], "chaussures-padel": ["Choisir ses chaussures de padel", "chaussures"], "techniques-padel": ["Les coups du padel en images", "volee"], "comptage-points-padel": ["Compter les points au padel", "score"], "regles-padel": ["Les règles du premier match", "piste"], "balles-padel": ["Choisir et changer ses balles", "balles"], "service-padel": ["Servir au padel sans faire faute", "service"], "echauffement-padel": ["S’échauffer en 10 minutes", "echauffement"], "raquette-debutant": ["Choisir sa première raquette", "raquette"], "padel-ou-tennis": ["Padel ou tennis ?", "tennis"], "formes-raquette-padel": ["Comparer les formes de raquette", "formes"], "raquette-tendinite": ["Raquette et douleur au coude", "coude"], "sac-padel-debutant": ["Préparer son sac de padel", "sac"]};
+ const catalog={"louer-ou-acheter-raquette-padel": ["Budget du padel et location de raquette", "raquette"], "surgrip-padel": ["Choisir et poser un surgrip", "formes"], "tactique-filet": ["Monter au filet à deux", "duo"], "chaussures-padel": ["Choisir ses chaussures de padel", "chaussures"], "techniques-padel": ["Les coups du padel en images", "volee"], "comptage-points-padel": ["Compter les points au padel", "score"], "regles-padel": ["Les règles du premier match", "piste"], "balles-padel": ["Choisir et changer ses balles", "balles"], "service-padel": ["Servir au padel sans faire faute", "service"], "echauffement-padel": ["S’échauffer en 10 minutes", "echauffement"], "raquette-debutant": ["Choisir sa première raquette", "raquette"], "padel-ou-tennis": ["Padel ou tennis ?", "tennis"], "formes-raquette-padel": ["Comparer les formes de raquette", "formes"], "raquette-tendinite": ["Raquette et douleur au coude", "coude"], "sac-padel-debutant": ["Préparer son sac de padel", "sac"]};
  const $=(s,el=document)=>el.querySelector(s), all=(s,el=document)=>Array.from(el.querySelectorAll(s));
  const main=$('main'), slug=main.dataset.guide;
  const offline=!!document.querySelector('a[href="index.html"]') || location.pathname.endsWith('.html');
@@ -58,6 +58,7 @@
    function refresh(){
      const map=saved();
      if(save){save.textContent=map[slug]?'✓ Dans mes favoris':'Ajouter aux favoris';save.setAttribute('aria-pressed',String(!!map[slug]))}
+     open.hidden=!!slug && !Object.keys(map).length;
      open.textContent='Mes favoris ('+Object.keys(map).length+')';
    }
    function show(){
@@ -77,6 +78,7 @@
      if(!panel.open)panel.showModal();close.focus();
    }
    const open=btn('Mes favoris',show);
+   panel.addEventListener('close',()=>{if(open.hidden && save)save.focus({preventScroll:true})});
    let save=null;
    if(slug){
      $('.article-byline-spaced').after(bar,info);
@@ -252,7 +254,7 @@
     "Dunlop Rocket Ultra",
     "Ronde · 365 g · équilibre moyen",
     "Dunlop annonce une zone de frappe large. Sur les retours décentrés, vérifiez si vous gardez la direction voulue.",
-    "https://us.dunlopsports.com/rocket-ultra-padel/10325876.html"
+    "https://za.dunlopsports.com/10325876.html"
   ],
   "counter": [
     "Babolat Counter Origin",
@@ -376,7 +378,7 @@
    function stop(){elapsed=Math.max(0,seconds());clearInterval(ticker);ticker=null}
    function celebrate(i){
      clearTimeout(cleanup);burst.replaceChildren();
-     cheer.textContent=['','Bien joué, gardez le rythme !','Bravo, déjà à mi-parcours !','Encore une étape !','Bravo, bonne partie !'][i];
+     cheer.textContent=['','Bien joué, gardez le rythme !','Deux étapes terminées !','Encore une étape !','Bravo, bonne partie !'][i];
      if(!i || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
      for(let k=0;k<22;k++){
        const piece=el('i');
@@ -574,6 +576,17 @@
    const image=el('img'),stage=el('div','at-row at-stages');
    image.width=2172;image.height=724;image.loading='lazy';frame.append(image);
    let current=0,step=0;
+   // Les trois extraits CSS du geste chargeaient l’image avant la lecture.
+   // Le texte et les boutons sont immédiatement disponibles.
+   let near=!('IntersectionObserver' in window);
+   if(!near){
+     const observer=new IntersectionObserver(entries=>{
+       if(entries.some(entry=>entry.isIntersecting)){
+         observer.disconnect();near=true;render();
+       }
+     },{rootMargin:'650px 0px'});
+     observer.observe(box);
+   }
    const labels=['Préparer','Frapper','Se replacer'];
    function render(){
      const [label,id,key,...steps]=library[current];
@@ -583,7 +596,7 @@
      image.style.transform='translateX('+(-100*step/3)+'%)';
      all('button',stage).forEach((b,i)=>{
        b.setAttribute('aria-pressed',String(i===step));
-       b.firstChild.style.backgroundImage='url("'+src+'")';
+       if(near)b.firstChild.style.backgroundImage='url("'+src+'")';
      });
      out.textContent=label+' · '+labels[step]+' · '+(step+1)+'/3';text.textContent=steps[step];ref.href='#guide-section-'+id;
    }
