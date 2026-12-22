@@ -28,17 +28,15 @@
 <title>À propos du Guide du Padel</title>
 <link href="/lgp-base-27c85b087534.css" rel="stylesheet"/>
 <link href="/lgp-interface-840a4556bbd0.css" rel="stylesheet"/>
-<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"/>
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2"/>
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=2"/>
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2"/>
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"/>
-<meta name="theme-color" content="#0B2A45"/>
+<link href="/favicon.ico?v=2" rel="icon" sizes="48x48"/>
+<link href="/favicon-32.png?v=2" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-16.png?v=2" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/favicon-192.png?v=2" rel="icon" sizes="192x192" type="image/png"/>
+<link href="/apple-touch-icon.png?v=2" rel="apple-touch-icon"/>
+<meta content="#0B2A45" name="theme-color"/>
 <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';d.setAttribute('data-theme',t==='dark'?'dark':'light')})();</script>
 <link as="font" crossorigin="" href="/fonts/poppins-700.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin="" href="/fonts/poppins-500.woff2" rel="preload" type="font/woff2"/>
-
-<script data-seo-schema="lot-5" type="application/ld+json">
-{
+<script data-seo-schema="lot-5" type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -68,7 +66,7 @@
       ]
     },
     {
-      "@type": "WebPage",
+      "@type": "AboutPage",
       "@id": "https://leguidedupadel.fr/a-propos#webpage",
       "url": "https://leguidedupadel.fr/a-propos",
       "name": "À propos du Guide du Padel",
@@ -85,34 +83,43 @@
         "url": "https://leguidedupadel.fr/images/og-le-guide-du-padel.jpg",
         "width": 1200,
         "height": 630
-      }
+      },
+      "about": [
+        {
+          "@id": "https://leguidedupadel.fr/#organization",
+          "@type": "Organization",
+          "name": "Le Guide du Padel",
+          "url": "https://leguidedupadel.fr/"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://leguidedupadel.fr/a-propos#editeur",
+          "name": "Jack Bdewi",
+          "url": "https://leguidedupadel.fr/a-propos#editeur",
+          "jobTitle": "Éditeur du Guide du Padel"
+        }
+      ]
     }
   ]
-}
-    </script>
-
+}</script>
 <script>if (!/^(?:www\.)?leguidedupadel\.fr$/.test(location.hostname)) {const meta = document.querySelector('meta[name="robots"]');if (meta) meta.content = "noindex, nofollow";}</script>
-<script defer src="/consentement.js"></script>
-
+<script defer="" src="/consentement.js"></script>
 </head>
 <body>
 <a class="lgp-skip" href="#contenu">Aller au contenu</a>
 <script>document.body.classList.toggle('dark-mode',document.documentElement.getAttribute('data-theme')==='dark');</script>
-
 <header class="lgp-header"><div class="lgp-header-in">
-<button class="lgp-burger" id="lgp-burger" type="button" aria-controls="lgp-menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
-<a class="lgp-brand" href="/" aria-label="Le Guide du Padel, accueil">
-<img decoding="async" class="b-desktop b-light" src="/images/brand/logo-main-clair.webp" width="300" height="149" alt="Le Guide du Padel"/>
-<img decoding="async" class="b-desktop b-dark" src="/images/brand/logo-main-sombre-v3.webp" width="300" height="149" alt="" aria-hidden="true"/>
-
-
+<button aria-controls="lgp-menu" aria-expanded="false" aria-label="Ouvrir le menu" class="lgp-burger" id="lgp-burger" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></button>
+<a aria-label="Le Guide du Padel, accueil" class="lgp-brand" href="/">
+<img alt="Le Guide du Padel" class="b-desktop b-light" decoding="async" height="149" src="/images/brand/logo-main-clair.webp" width="300"/>
+<img alt="" aria-hidden="true" class="b-desktop b-dark" decoding="async" height="149" src="/images/brand/logo-main-sombre-v3.webp" width="300"/>
 </a>
-<nav class="lgp-nav" aria-label="Navigation principale"><a href="/#commencer">Par où commencer</a><a href="/#guides">Tous les guides</a><a href="/a-propos" aria-current="page">À propos</a><a href="/contact">Contact</a><a class="lgp-tool-link" href="/comptage-points-padel#compteur">Compteur</a></nav>
-<button class="lgp-switch" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Mode sombre"><span class="k"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button>
+<nav aria-label="Navigation principale" class="lgp-nav"><a href="/#commencer">Par où commencer</a><a href="/#guides">Tous les guides</a><a aria-current="page" href="/a-propos">À propos</a><a href="/contact">Contact</a><a class="lgp-tool-link" href="/comptage-points-padel#compteur">Compteur</a></nav>
+<button aria-checked="false" aria-label="Mode sombre" class="lgp-switch" id="theme-toggle" role="switch" type="button"><span class="k"><svg aria-hidden="true" class="i-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg aria-hidden="true" class="i-moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></span></button>
 </div></header>
-<div class="lgp-overlay" id="lgp-overlay" hidden></div>
-<aside class="lgp-menu" id="lgp-menu" aria-label="Menu" aria-hidden="true" inert tabindex="-1">
-<div class="lgp-menu-top"><a href="/" aria-label="Le Guide du Padel, accueil"><img loading="lazy" decoding="async" class="b-light" src="/images/brand/logo-main-clair.webp" width="300" height="149" alt="Le Guide du Padel"/><img loading="lazy" decoding="async" class="b-dark" src="/images/brand/logo-main-sombre-v3.webp" width="300" height="149" alt="" aria-hidden="true"/></a><button class="lgp-close" id="lgp-close" type="button" aria-label="Fermer le menu">×</button></div>
+<div class="lgp-overlay" hidden="" id="lgp-overlay"></div>
+<aside aria-hidden="true" aria-label="Menu" class="lgp-menu" id="lgp-menu" inert="" tabindex="-1">
+<div class="lgp-menu-top"><a aria-label="Le Guide du Padel, accueil" href="/"><img alt="Le Guide du Padel" class="b-light" decoding="async" height="149" loading="lazy" src="/images/brand/logo-main-clair.webp" width="300"/><img alt="" aria-hidden="true" class="b-dark" decoding="async" height="149" loading="lazy" src="/images/brand/logo-main-sombre-v3.webp" width="300"/></a><button aria-label="Fermer le menu" class="lgp-close" id="lgp-close" type="button">×</button></div>
 <nav aria-label="Navigation"><ul><li><a href="/#commencer">Par où commencer</a></li><li><a href="/#guides">Tous les guides</a></li><li><a href="/a-propos">À propos</a></li><li><a href="/contact">Contact</a></li><li><a href="/comptage-points-padel#compteur">Compteur de score</a></li></ul></nav>
 <h2>Matériel</h2><ul><li><a href="/raquette-debutant">Choisir sa première raquette</a></li><li><a href="/chaussures-padel">Le guide des chaussures</a></li><li><a href="/balles-padel">Le guide des balles</a></li><li><a href="/formes-raquette-padel">Les formes de raquette</a></li><li><a href="/sac-padel-debutant">Le sac de padel du débutant</a></li></ul>
 <h2>Jouer et progresser</h2><ul><li><a href="/regles-padel">Les règles du jeu</a></li><li><a href="/comptage-points-padel">Le comptage des points</a></li><li><a href="/service-padel">Le service au padel</a></li><li><a href="/padel-ou-tennis">Padel ou tennis ?</a></li><li><a href="/techniques-padel">Les coups techniques</a></li><li><a href="/tactique-filet">Dominer le filet</a></li></ul>
@@ -123,28 +130,28 @@
 <span aria-hidden="true">›</span>
 <span aria-current="page">À propos du Guide du Padel</span>
 </nav>
-<main id="contenu" tabindex="-1" class="page-simple">
+<main class="page-simple" id="contenu" tabindex="-1">
 <h1>À propos du Guide du Padel</h1>
-<p>Le Guide du Padel est un site indépendant édité par Jack Bdewi. Il s’adresse aux joueurs qui découvrent la piste et à ceux qui veulent progresser en double.</p>
+<p id="editeur">Le Guide du Padel est un site indépendant édité par <strong>Jack Bdewi</strong>. Il s’adresse aux joueurs qui découvrent la piste et à ceux qui veulent progresser en double.</p>
 <h2>Avant, pendant et après une partie</h2>
 <p>Avant de réserver, comparez <a href="/padel-ou-tennis">le padel et le tennis</a>. À quatre sur la piste, le <a href="/comptage-points-padel#compteur">compteur</a> suit le score et peut vous indiquer qui sert. Après le match, reprenez un point litigieux avec les <a href="/service-padel#arbitrage">cinq situations de service</a>.</p>
 <h2>Indépendance et affiliation</h2>
 <p>Certains liens vers Amazon peuvent financer une partie des frais du site lorsque vous réalisez un achat, sans surcoût pour vous. Les sélections de matériel s’appuient sur les caractéristiques disponibles. Les exercices d’essai vous permettent de comparer les modèles vous-même. Une illustration générée par IA ne constitue pas une preuve de test du produit.</p>
-<h2 id="methode-editoriale">Méthode éditoriale et corrections</h2><p>Les guides sont relus et peuvent être actualisés lorsque les règles, les références techniques ou les informations produits évoluent. Les articles de règlement renvoient aux documents de la Fédération internationale de padel ou de la Fédération française de tennis. Les conseils de pratique et les recommandations de matériel sont présentés à part des règles officielles.</p><ul><li><strong>Règles et chiffres</strong> — Nous renvoyons au règlement applicable et donnons sa date et les numéros de règle lorsqu’ils aident à lever un doute.</li><li><strong>Caractéristiques du matériel</strong> — Pour une référence précise, consultez la fiche du fabricant. Les poids et dimensions indiqués sont des caractéristiques déclarées, sauf lorsqu’un protocole de mesure est décrit.</li><li><strong>Exercices</strong> — Nous proposons des repères à essayer sur le terrain, avec des objectifs que vous pouvez compter et adapter à votre niveau.</li><li><strong>Affiliation</strong> — Les pages qui contiennent des liens rémunérés le signalent à proximité des recommandations.</li></ul><p> Les recommandations de matériel restent générales : disponibilité, caractéristiques et sensations peuvent varier.</p><p>Pour signaler une erreur factuelle, une information devenue obsolète ou un lien défectueux, écrivez à <a href="mailto:contact@leguidedupadel.fr">contact@leguidedupadel.fr</a>. Une correction utile est intégrée dès vérification.</p><div class="back-link-container">
+<h2 id="methode-editoriale">Charte éditoriale et corrections</h2><p>La rédaction signe les articles sous le nom collectif <strong>Le Guide du Padel</strong>. Jack Bdewi est l’éditeur du site. La signature collective ne vaut ni validation médicale ni certification d’un entraîneur.</p>
+<p>Pour trancher une faute, nous consultons d’abord le règlement de l’épreuve. Pour une caractéristique de raquette, nous vérifions la référence du fabricant et le millésime lorsqu’il est disponible. Un conseil de jeu ou un scénario de budget relève de la rédaction.</p><p>Notre <a href="/louer-ou-acheter-raquette-padel#prix-90-minutes">baromètre trimestriel de 100 clubs</a> distingue le prix par joueur, la réservation d’une piste entière et la location du matériel. Nous publions uniquement les résultats d’ensemble et conservons les grilles individuelles en interne. Pour signaler une correction, joignez un lien vers la grille publique et précisez la durée, l’horaire, les réductions et les éventuels frais ajoutés à la réservation. Pensez à masquer vos données personnelles.</p><ul><li><strong>Règles et chiffres</strong> — Nous renvoyons au règlement applicable et donnons sa date et les numéros de règle lorsqu’ils aident à lever un doute.</li><li><strong>Santé</strong> — Les guides sur le coude et l’échauffement s’appuient sur les sources citées. Ils n’ont pas été relus par un professionnel de santé indépendant. Nous ne créditons une relecture qu’avec l’accord de la personne, en précisant sa qualification, la date et les passages concernés.</li><li><strong>Caractéristiques du matériel</strong> — Pour une référence précise, consultez la fiche du fabricant. Les poids et dimensions indiqués sont des caractéristiques déclarées, sauf lorsqu’un protocole de mesure est décrit.</li><li><strong>Exercices</strong> — Nous proposons des repères à essayer sur le terrain, avec des objectifs que vous pouvez compter et adapter à votre niveau.</li><li><strong>Liens rémunérés</strong> — Nous signalons les offres affiliées à proximité des liens. Le comparateur filtre les modèles par forme, équilibre et poids. Il ne les classe ni par commission ni par prix marchand.</li></ul><p>Un prix annoncé, une simulation et une mesure sur piste répondent à trois questions différentes. Le comparateur reprend les fiches des fabricants. Les scores d’essai présentés en exemple sont fictifs. Aucun des cinq modèles du comparateur n’a été testé sur piste par la rédaction.</p><h2 id="revisions">Dernières révisions des guides</h2><ul><li><strong>20 décembre 2026</strong> — Dans le guide des formes de raquette, précision sur les deux effectifs de l’étude de vibration. Le guide du service distingue désormais une interception directe d’une balle déviée par le filet. Le lien du quiz vers la fiche Dunlop a été réparé.</li><li><strong>20 décembre 2026</strong> — Ajout des formats de match français, des repères de choix du matériel et du fichier de résultats agrégés du baromètre.</li><li><strong>19 décembre 2026</strong> — Premier relevé de 100 clubs. Les prix de chaque établissement restent confidentiels.</li></ul><h2 id="corrections">Signaler une erreur</h2><p>Pour signaler une erreur factuelle, une information devenue obsolète ou un lien défectueux, écrivez à <a href="mailto:contact@leguidedupadel.fr">contact@leguidedupadel.fr</a>. Indiquez le guide, le passage concerné et, si possible, la source à consulter. Une correction utile est intégrée dès vérification.</p><p>Nous vérifions le passage signalé à partir du texte original ou de la grille tarifaire datée. Si une correction change un chiffre ou une décision de jeu, nous expliquons ici ce qui a changé, avec le guide et la date. Un nouveau tarif ne rend pas faux un relevé antérieur.</p><div class="back-link-container">
 <a class="back-link" href="/">← Retour aux articles</a>
 </div>
 </main>
 <footer class="lgp-footer">
 <div class="lgp-footer-in">
-<div><img fetchpriority="low" src="/images/brand/logo-main-sombre-v3.webp" width="300" height="149" alt="Le Guide du Padel" loading="lazy"/><p>Le Guide du Padel est un projet éditorial indépendant, créé avec l’ambition de réunir progressivement des passionnés autour de contenus utiles, accessibles et vérifiés.</p></div>
+<div><img alt="Le Guide du Padel" fetchpriority="low" height="149" loading="lazy" src="/images/brand/logo-main-sombre-v3.webp" width="300"/><p>Le Guide du Padel est un projet éditorial indépendant, créé avec l’ambition de réunir progressivement des passionnés autour de contenus utiles, accessibles et vérifiés.</p></div>
 <nav aria-label="Matériel et santé"><h2>Matériel et santé</h2><ul><li><a href="/raquette-debutant">Première raquette</a></li><li><a href="/chaussures-padel">Chaussures</a></li><li><a href="/balles-padel">Balles</a></li><li><a href="/formes-raquette-padel">Formes de raquette</a></li><li><a href="/sac-padel-debutant">Sac du débutant</a></li><li><a href="/raquette-tendinite">Raquette et tendinite</a></li><li><a href="/echauffement-padel">Échauffement</a></li></ul></nav>
 <nav aria-label="Jouer et progresser"><h2>Jouer et progresser</h2><ul><li><a href="/regles-padel">Règles du jeu</a></li><li><a href="/comptage-points-padel">Comptage des points</a></li><li><a href="/service-padel">Le service</a></li><li><a href="/padel-ou-tennis">Padel ou tennis</a></li><li><a href="/techniques-padel">Coups techniques</a></li><li><a href="/tactique-filet">Tactique au filet</a></li></ul></nav>
-<nav aria-label="Le site"><h2>Le site</h2><ul><li><a href="/a-propos">À propos</a></li><li><a href="/contact">Contact</a></li><li><a href="/mentions-legales">Mentions légales</a></li><li><a href="/confidentialite">Confidentialité</a></li><li><button type="button" data-reglages-google hidden>Paramètres de confidentialité</button></li></ul></nav>
+<nav aria-label="Le site"><h2>Le site</h2><ul><li><a href="/a-propos">À propos</a></li><li><a href="/contact">Contact</a></li><li><a href="/mentions-legales">Mentions légales</a></li><li><a href="/confidentialite">Confidentialité</a></li><li><button data-reglages-google="" hidden="" type="button">Paramètres de confidentialité</button></li></ul></nav>
 </div>
 <div class="lgp-footer-base"><span>© 2026 Le Guide du Padel · Le padel à portée de tous</span><span>Certains liens sont des liens affiliés Amazon (Partenaire Amazon). Ils ne changent pas le prix pour vous.</span></div>
 </footer>
-<button class="lgp-top" id="lgp-top" type="button" aria-label="Revenir en haut de la page">↑</button>
-
-<script defer src="/script.js?v=2026-13"></script>
+<button aria-label="Revenir en haut de la page" class="lgp-top" id="lgp-top" type="button">↑</button>
+<script defer="" src="/script.js?v=2026-13"></script>
 <script data-cf-beacon='{"token":"e73f652447404adfa9c4ad678725f193"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script></body>
 </html>

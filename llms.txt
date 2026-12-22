@@ -5,17 +5,18 @@
 
 ## Règles
 
-- [Les règles du padel pour votre premier match](https://leguidedupadel.fr/regles-padel): terrain, service, rebonds, parois, comptage des points et fautes
-- [Comment compter les points au padel ?](https://leguidedupadel.fr/comptage-points-padel): 15-30-40, avantage, point en or, Star Point, tie-break et super tie-break (règlement FIP 2026)
-- [Comment servir au padel sans faire faute ?](https://leguidedupadel.fr/service-padel): placement, geste, fautes, let, ordre de service et retour (règlement FIP 2026)
+- [Règles du premier match](https://leguidedupadel.fr/regles-padel) — Vitre, grillage et dix cas d’arbitrage commentés.
+- [Comment compter les points au padel ?](https://leguidedupadel.fr/comptage-points-padel) — Avantage, point en or, Star Point et formats FFT. Le compteur couvre les sets classiques.
+- [Servir sans faire faute](https://leguidedupadel.fr/service-padel) — Placement, geste, fautes, let, différences entre règles FFT et FIP, cinq cas pratiques.
 - [Padel ou tennis ? Les différences sur le terrain](https://leguidedupadel.fr/padel-ou-tennis): terrain, raquette, service, parois et comptage (règlements FIP et ITF)
 
 ## Matériel
 
-- [Louer ou acheter sa raquette de padel ?](https://leguidedupadel.fr/louer-ou-acheter-raquette-padel) – Comparez la location et l’achat avec les tarifs de votre club. Calculez le nombre de parties nécessaires et le coût par match, entretien compris.
+- [Quel budget pour le padel et quand acheter sa raquette ?](https://leguidedupadel.fr/louer-ou-acheter-raquette-padel) — Calcul du seuil d’achat et simulation du budget annuel.
+- [Baromètre du prix du padel, quatrième trimestre 2026](https://leguidedupadel.fr/louer-ou-acheter-raquette-padel#prix-90-minutes) — Prix médians par joueur sur 90 minutes en double, relevés dans 100 clubs français de 13 régions affichant deux tarifs. Données agrégées du panel, méthode et limites.
 - [Quel surgrip de padel choisir et comment le poser ?](https://leguidedupadel.fr/surgrip-padel) – Manche glissant ou trop épais ? Comparez deux surgrips secs et collants, apprenez à les enrouler sans pli et repérez quand les remplacer.
 
-- [Quelle raquette de padel choisir pour débuter ?](https://leguidedupadel.fr/raquette-debutant): Essayez deux raquettes sur une série de dix balles. Comparez votre précision et le temps de préparation entre deux frappes.
+- [Quelle raquette pour débuter ?](https://leguidedupadel.fr/raquette-debutant) — Quiz, comparaison des caractéristiques annoncées de cinq modèles et protocole d’essai en dix balles.
 - [Quelles chaussures de padel choisir selon le terrain ?](https://leguidedupadel.fr/chaussures-padel): Chevrons, picots ou semelle mixte ? Partez de la piste où vous jouez et vérifiez le maintien à l’essayage.
 - [Quelles balles de padel choisir et quand les changer ?](https://leguidedupadel.fr/balles-padel): Comparez deux rebonds et observez le feutre pour savoir si votre tube peut encore servir.
 - [Raquette de padel ronde, goutte d’eau ou diamant ?](https://leguidedupadel.fr/formes-raquette-padel): sweet spot, équilibre et choix de la forme selon le niveau
@@ -23,7 +24,7 @@
 
 ## Jouer et progresser
 
-- [Lob, volée, bandeja… quel coup jouer au padel ?](https://leguidedupadel.fr/techniques-padel): Repérez la balle à attaquer, celle à défendre et celle qui vous laisse le temps de reprendre le filet.
+- [Quel coup jouer ?](https://leguidedupadel.fr/techniques-padel) — Choisir entre bandeja, víbora et smash. Gestes et placement en double.
 - [Au padel, quand monter au filet à deux ?](https://leguidedupadel.fr/tactique-filet): Quand votre partenaire se décale, quelle zone couvrir ? Trois repères de placement pour fermer les angles.
 
 ## Santé
