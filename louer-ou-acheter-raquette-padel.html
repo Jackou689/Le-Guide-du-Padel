@@ -112,7 +112,9 @@
           "@type": "ImageObject",
           "url": "https://leguidedupadel.fr/images/brand/icon-512.png"
         },
-        "@id": "https://leguidedupadel.fr/#organization"
+        "@id": "https://leguidedupadel.fr/#organization",
+        "publishingPrinciples": "https://leguidedupadel.fr/a-propos#methode-editoriale",
+        "correctionsPolicy": "https://leguidedupadel.fr/a-propos#corrections"
       },
       "image": [
         "https://leguidedupadel.fr/images/partage/barometre.png"
@@ -128,7 +130,13 @@
       },
       "hasPart": {
         "@id": "https://leguidedupadel.fr/louer-ou-acheter-raquette-padel#donnees-t4-2026"
-      }
+      },
+      "publishingPrinciples": "https://leguidedupadel.fr/a-propos#methode-editoriale",
+      "citation": [
+        {
+          "@id": "https://leguidedupadel.fr/louer-ou-acheter-raquette-padel#donnees-t4-2026"
+        }
+      ]
     },
     {
       "@type": "Dataset",
@@ -163,12 +171,8 @@
 }</script>
 <script>if (!/^(?:www\.)?leguidedupadel\.fr$/.test(location.hostname)) {const meta = document.querySelector('meta[name="robots"]');if (meta) meta.content = "noindex, nofollow";}</script>
 <script defer="" src="/consentement.js"></script>
-
-
 <script defer="" src="/riviera.js?v=37"></script>
-
 <script defer="" src="/atelier.js?v=43"></script>
-
 <script defer="" src="/avis.js?v=34"></script>
 <script defer="" src="/choix.js?v=39"></script><style data-fond-guide="">@media(min-width:701px){.rv-cover{background-image:image-set(url("/images/v43/jour-1983.avif") 1x type("image/avif"),url("/images/azur/jour.webp") type("image/webp"))}html[data-theme=dark] .rv-cover{background-image:image-set(url("/images/v43/soir-1983.avif") 1x type("image/avif"),url("/images/azur/soir.webp") type("image/webp"))}}</style></head>
 <body class="page-rules-guide page-editorial-guide page-editorial-regles">
@@ -179,8 +183,6 @@
 <a aria-label="Le Guide du Padel, accueil" class="lgp-brand" href="/">
 <img alt="Le Guide du Padel" class="b-desktop b-light" decoding="async" height="204" loading="lazy" src="/images/brand/logo-main-clair.webp" width="411"/>
 <img alt="" aria-hidden="true" class="b-desktop b-dark" decoding="async" height="204" loading="lazy" src="/images/brand/logo-main-sombre-v3.webp" width="411"/>
-
-
 </a>
 <nav aria-label="Navigation principale" class="lgp-nav"><a href="/#commencer">Par où commencer</a><a aria-current="true" href="/#guides">Tous les guides</a><a href="/a-propos">À propos</a><a href="/contact">Contact</a><a class="lgp-tool-link" href="/comptage-points-padel#compteur">Compteur</a></nav>
 <button aria-checked="false" aria-label="Mode sombre" class="lgp-switch" id="theme-toggle" role="switch" type="button"><span class="k"><svg aria-hidden="true" class="i-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg aria-hidden="true" class="i-moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></span></button>
@@ -213,13 +215,12 @@
 <p>Écart entre les deux tarifs d’une même piste, par groupe de quatre. Chaque club compte une fois.</p>
 <div class="table-wrapper"><table aria-label="Économie sur une partie de 90 minutes à quatre" class="editorial-data-table"><thead><tr><th scope="col">Économie à quatre</th><th scope="col">Nombre de clubs</th></tr></thead><tbody><tr><td>Moins de 8 €</td><td class="prix-barre" style="--part:7.0%">5</td></tr><tr><td>De 8 à moins de 12 €</td><td class="prix-barre" style="--part:29.4%">21</td></tr><tr><td>De 12 à moins de 16 €</td><td class="prix-barre" style="--part:57.4%">41</td></tr><tr><td>16 € ou plus</td><td class="prix-barre" style="--part:46.2%">33</td></tr></tbody></table></div><p><a download="prix-padel-2026-t4.csv" href="/donnees/prix-padel-2026-t4.csv">Télécharger les résultats agrégés (CSV)</a><br/><a download="padel-100-clubs-2026-t4.png" href="/images/partage/barometre.png">Télécharger le graphique des médianes (PNG)</a></p>
 <p><strong>Exemple fictif.</strong> Si la piste coûte 48 € à quatre et que deux joueurs louent chacun une raquette à 3 €, le groupe paie 54 € hors balles. Chacun règle sa part de piste de 12 € et seuls les deux joueurs qui louent ajoutent 3 €.</p></details>
-<details class="proof-list"><summary>Méthode, limites et référence à citer</summary>
+<details class="proof-list" id="methode-barometre"><summary>Méthode, limites et référence à citer</summary>
 <p>Nous avons relevé les tarifs sur les sites des clubs ou de leur réseau. Une seconde consultation automatique a confirmé la présence des montants et de la durée. Chaque lieu compte une fois. Les relevés individuels restent confidentiels. Nous retenons le tarif adulte à la séance pour quatre joueurs sur une piste de double identique aux deux horaires, hors réductions, cartes, abonnements et cours. Pour six clubs, nous avons divisé le tarif de la piste par quatre. Aucun tarif horaire n’a été multiplié par 1,5.</p>
 <p>Les horaires varient selon le club. Nous comparons le créneau creux ordinaire au créneau plein de semaine, sans les éventuels tarifs intermédiaires. Une couverture, un accès autonome ou des prestations incluses peuvent influer sur le tarif. Le prix ne suffit pas à juger la qualité d’un club. Les montants de location sont ceux d’une raquette standard, sans conversion de durée. Nous écartons les tarifs à l’heure, les forfaits de deux heures et les offres groupées.</p>
 <p><strong>Pourquoi 3 € d’écart médian et non 4,25 € ?</strong> Nous soustrayons les deux prix de chaque club avant de classer les 100 écarts. Les 50ᵉ et 51ᵉ écarts valent 3 €. Les deux médianes de prix, elles, dépendent de classements différents. En heures pleines, la médiane se situe entre 14,50 € et 15 €.</p>
 <p>Les clubs à prix unique et ceux qui réservent leurs tarifs à une application sont absents. Deux réseaux représentent ensemble 31 sites. Sans eux, les médianes des 69 autres clubs sont de 10,50 € et 14 €. Ce relevé décrit notre sélection et ne permet pas d’estimer une moyenne nationale.</p>
-<p>Ce premier relevé sert de référence. Une évolution nécessitera deux trimestres consécutifs et des conditions comparables dans les mêmes clubs. Nous n’avons pas effectué de réservation. Vérifiez le montant final, le matériel inclus et la disponibilité au moment de payer. Pour signaler un changement, envoyez la grille datée en précisant le club et le créneau à <a href="mailto:contact@leguidedupadel.fr">contact@leguidedupadel.fr</a>.</p><p class="prix-citation"><strong>Pour citer cette étude</strong> — Le Guide du Padel, <cite>Baromètre du prix du padel, 4ᵉ trimestre 2026</cite>, 100 clubs français, relevé du 19 décembre 2026. <a href="#prix-90-minutes">Retour au baromètre</a>.</p></details></section><details class="v35-panel v43-outil" id="budget-annuel" style="scroll-margin-top:155px"><summary data-repere="02"><h2 id="titre-budget">Calculer mon budget annuel</h2></summary>
-
+<p><strong>Premier relevé du 19 décembre 2026.</strong> Les deux lectures de chaque grille viennent de la même source. Ces tarifs affichés n’ont pas été confirmés par téléphone ni par une réservation.</p><p>Pour suivre les prix, nous retiendrons les mêmes clubs à offre comparable sur deux trimestres consécutifs. Nous indiquerons leur nombre et la médiane des variations par club. Vous avez repéré une erreur ? Signalez le club, la date et le créneau à <a href="mailto:contact@leguidedupadel.fr">contact@leguidedupadel.fr</a>.</p><p class="prix-citation"><strong>Pour citer cette étude</strong> — Le Guide du Padel, <cite>Baromètre du prix du padel, 4ᵉ trimestre 2026</cite>, 100 clubs français, relevé du 19 décembre 2026. <a href="#prix-90-minutes">Retour au baromètre</a>.</p></details></section><details class="v35-panel v43-outil" id="budget-annuel" style="scroll-margin-top:155px"><summary data-repere="02"><h2 id="titre-budget">Calculer mon budget annuel</h2></summary>
 <p>Partez des deux tarifs médians du baromètre ou saisissez les prix de votre club. Le résultat correspond à votre part.</p>
 <div data-calcul="" hidden="">
 <div aria-label="Unité des prix de piste" class="v35-steps" role="group">
@@ -322,7 +323,6 @@
 <section aria-labelledby="titre-tarifs" class="essai-piste" id="tarifs-clubs"><h3 id="titre-tarifs">Combien coûte la location d’une raquette de padel ?</h3>
 <p>Le prix médian des 54 locations retenues est de <strong>3 € par raquette</strong>. Les durées de prêt varient selon le club.</p>
 <p>Avec 81 € d’achat et d’entretien, le seuil passe de 28 parties à 3 € la location à 21 parties à 4 €, puis à 17 parties à 5 €. La simulation à 6 € donne 14 parties. Ces exemples servent à comparer des hypothèses individuelles.</p></section>
-
 <!-- V42 budget -->
 <!-- fin budget --><h2 class="editorial-section-title editorial-section-title-2" data-num="04" id="guide-section-2">Un achat à 75 € face à une location à 3 €</h2>
 <p class="editorial-section-content">Imaginons 6 € d’entretien en plus de l’achat, soit 81 € au total. La réservation du terrain et les balles coûtent la même chose dans les deux cas. On les laisse de côté.</p>
@@ -339,7 +339,7 @@
 <p class="editorial-section-content">Le calcul suppose une seule raquette conservée sur la période, un tarif de location constant et aucune revente. Si la raquette casse ou si vous la remplacez, ajoutez la dépense et recalculez. Pour estimer une revente, refaites le calcul en diminuant le prix d’achat du montant net que vous pensez récupérer.</p>
 <p class="editorial-section-content">Gardez la première estimation comme point de comparaison. Un acheteur d’occasion peut se désister, et un manche à reprendre peut demander un <a href="/surgrip-padel">surgrip neuf</a>. Remplacez les montants de l’exemple par ceux de votre club et de la raquette que vous avez essayée.</p><aside aria-label="Signature de l’article" class="lgp-signature">
 <span><img alt="Un article signé Le Guide du Padel" class="s-light" decoding="async" height="91" loading="lazy" src="/images/brand/signature-clair.webp" width="300"/><img alt="" aria-hidden="true" class="s-dark" decoding="async" height="91" loading="lazy" src="/images/brand/signature-sombre.webp" width="300"/></span>
-<p><strong>Un article de la rédaction du Guide du Padel.</strong> Site édité par <a href="/a-propos#editeur">Jack Bdewi</a>. <a href="/a-propos#methode-editoriale">Notre méthode et nos sources</a>. Une erreur, une précision à apporter ? <a href="/contact">Écrivez-nous</a>.</p>
+<p><strong>Rédaction Le Guide du Padel.</strong> Site édité par <a href="/a-propos#editeur">Jack Bdewi</a>. <a href="#prix-90-minutes">Voir le baromètre et sa méthode</a> · <a href="/a-propos#methode-editoriale">Charte éditoriale</a> · <a href="/contact">Signaler une erreur</a></p>
 </aside>
 <section aria-labelledby="lgp-rel" class="lgp-related"><h2 id="lgp-rel">À lire ensuite</h2><div class="lgp-related-grid"><a href="/raquette-debutant"><img alt="" decoding="async" fetchpriority="low" height="159" loading="lazy" src="/images/azur/raquette-240.avif" width="240"/><small>Matériel</small>Choisir sa première raquette</a><a href="/raquette-tendinite"><img alt="" decoding="async" fetchpriority="low" height="159" loading="lazy" src="/images/azur/coude-240.avif" width="240"/><small>Santé &amp; blessures</small>Raquette et douleur au coude</a><a href="/chaussures-padel"><img alt="" decoding="async" fetchpriority="low" height="159" loading="lazy" src="/images/azur/chaussures-240.avif" width="240"/><small>Matériel</small>Choisir ses chaussures de padel</a></div></section>
 </main>
@@ -347,7 +347,7 @@
 </div>
 <footer class="lgp-footer">
 <div class="lgp-footer-in">
-<div><img fetchpriority="low" alt="Le Guide du Padel" height="149" loading="lazy" src="/images/brand/logo-main-sombre-v3.webp" width="300"/><p>Le Guide du Padel est un projet éditorial indépendant, créé avec l’ambition de réunir progressivement des passionnés autour de contenus utiles, accessibles et vérifiés.</p></div>
+<div><img alt="Le Guide du Padel" fetchpriority="low" height="149" loading="lazy" src="/images/brand/logo-main-sombre-v3.webp" width="300"/><p>Le Guide du Padel est un projet éditorial indépendant, créé avec l’ambition de réunir progressivement des passionnés autour de contenus utiles, accessibles et vérifiés.</p></div>
 <nav aria-label="Matériel et santé"><h2>Matériel et santé</h2><ul><li><a href="/raquette-debutant">Première raquette</a></li><li><a href="/chaussures-padel">Chaussures</a></li><li><a href="/balles-padel">Balles</a></li><li><a href="/formes-raquette-padel">Formes de raquette</a></li><li><a href="/sac-padel-debutant">Sac du débutant</a></li><li><a href="/raquette-tendinite">Raquette et tendinite</a></li><li><a href="/echauffement-padel">Échauffement</a></li><li><a href="/louer-ou-acheter-raquette-padel">Louer ou acheter sa raquette ?</a></li><li><a href="/surgrip-padel">Choisir et poser un surgrip</a></li></ul></nav>
 <nav aria-label="Jouer et progresser"><h2>Jouer et progresser</h2><ul><li><a href="/regles-padel">Règles du jeu</a></li><li><a href="/comptage-points-padel">Comptage des points</a></li><li><a href="/service-padel">Le service</a></li><li><a href="/padel-ou-tennis">Padel ou tennis ?</a></li><li><a href="/techniques-padel">Coups techniques</a></li><li><a href="/tactique-filet">Tactique au filet</a></li></ul></nav>
 <nav aria-label="Le site"><h2>Le site</h2><ul><li><a href="/a-propos">À propos</a></li><li><a href="/contact">Contact</a></li><li><a href="/mentions-legales">Mentions légales</a></li><li><a href="/confidentialite">Confidentialité</a></li><li><button data-reglages-google="" hidden="" type="button">Paramètres de confidentialité</button></li></ul></nav>
