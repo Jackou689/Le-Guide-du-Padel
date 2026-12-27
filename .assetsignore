@@ -1,0 +1,9 @@
+Tools/
+.gitignore
+wrangler.jsonc
+*.md
+*.py
+*.zip
+.DS_Store
+__MACOSX/
+*.tar.gz
