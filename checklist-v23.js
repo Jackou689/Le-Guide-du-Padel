@@ -5,6 +5,7 @@
 
   controls.querySelector('[data-checklist-reset]').addEventListener('click', () => {
     inputs.forEach(input => { input.checked = false; });
+    checklist.dispatchEvent(new Event('change'));
   });
   controls.querySelector('[data-checklist-print]').addEventListener('click', () => {
     document.body.dataset.printChecklist = '';

@@ -349,23 +349,67 @@
    box.append(result,disclosure(),pick,link('Vérifier ma pointure','#guide-section-fit'));
  }
  function bag(){
-   const checklist=$('#checklist'),checks=all('input[type=checkbox]',checklist),count=status(),bar=el('progress'),meta=el('div','at-bag');
-   bar.max=checks.length;bar.setAttribute('aria-label','Affaires préparées');
-   meta.append(count,bar);$('h2',checklist).after(meta);
-   const values=read('sac.v1',[]);
-   checks.forEach((c,i)=>{if(Array.isArray(values))c.checked=values.includes(i)});
-   function update(persist){
-     const ids=checks.flatMap((c,i)=>c.checked?[i]:[]);
-     bar.value=ids.length;
-     const ok=!persist||write('sac.v1',ids.length?ids:null);
-     count.textContent=ids.length+' / '+checks.length+' cases cochées'+(ids.length===checks.length?' · Liste complète !':'')+(!ok?' · Sauvegarde indisponible':ids.length?' · Sur cet appareil':'');
+   const list=$('#checklist'),checks=all('input[type=checkbox]',list);
+   const racquet=$('#sac-raquette'),balls=$('#sac-balles');
+   if(!racquet||!balls)return;
+   const count=$('.at-status',list),bar=$('progress',list),memo=$('[data-memo]',list);
+   const essentials=all('[data-socle] input',list),extra=$('input[value="6"]',list);
+   const labels={
+     0:'Raquette et dragonne en bon état dans le sac',
+     11:'Raquette réservée, lieu et heure de retrait confirmés',
+     1:'Balles prévues ou fournies pour la partie',
+     14:'Tube de balles prêt à emporter',
+     12:'Un autre joueur a confirmé qu’il apporte le tube',
+     13:'Balles disponibles au club à l’heure de la partie'
+   };
+   // Les valeurs 0 à 9 correspondent aux anciennes cases de la V47.
+   const saved=read('sac.v1',[]),ids=Array.isArray(saved)?saved:[];
+   // En V47, la case 1 couvrait aussi bien les balles fournies que celles du joueur.
+   if(ids.includes(1))balls.add(new Option('Déjà prévu (ancienne liste)','1'));
+   function prepare(select,check,initial){
+     if(initial){
+       const choice=Array.from(select.options).find(o=>ids.includes(Number(o.value)));
+       if(choice)select.value=choice.value;
+     }
+     check.value=select.value;
+     check.nextElementSibling.textContent=labels[select.value];
+     check.checked=initial && ids.includes(Number(check.value));
    }
+   function update(persist){
+     const loan=racquet.value==='11',atClub=balls.value==='13';
+     extra.closest('li').hidden=loan;
+     if(loan)extra.checked=false;
+     const tip=$('[data-conseil]',list);
+     tip.textContent=loan||atClub
+       ? 'Le code d’entrée donne accès à la piste. Si le comptoir est fermé, où récupérerez-vous le matériel ?'
+       : balls.value==='12'?'Demandez une confirmation avant de laisser votre tube à la maison.':'Un tube suffit pour quatre. Si vous réutilisez les balles, comparez leurs rebonds avant de partir.';
+     tip.hidden=false;
+     const selected=checks.filter(c=>c.checked).map(c=>Number(c.value));
+     const done=essentials.filter(c=>c.checked).length;
+     const ok=!persist||write('sac.v1',selected.length?selected:null);
+     bar.value=done;
+     count.textContent=done===essentials.length?'6 sur 6 · L’essentiel est prêt.':done+' sur 6 · '+(done===5?'Encore une vérification':(6-done)+' points à vérifier');
+     if(!ok)count.textContent+=' · Sauvegarde indisponible.';
+     memo.hidden=!ok;
+   }
+   for(const c of checks)c.checked=ids.includes(Number(c.value));
+   prepare(racquet,$('#sac-cadre'),true);
+   prepare(balls,$('#sac-tube'),true);
+   $('[data-options]',list).hidden=false;
+   $('.at-bag',list).hidden=false;
+   list.addEventListener('change',event=>{
+     if(event.target===racquet)prepare(racquet,$('#sac-cadre'),false);
+     if(event.target===balls){
+       prepare(balls,$('#sac-tube'),false);
+       if(balls.value!=='1')balls.querySelector('option[value="1"]')?.remove();
+     }
+     update(true);
+   });
+   update(false);
    const kit=el('aside','at-box');kit.id='sac-equipement';kit.setAttribute('aria-label','Choisir un sac de padel');
    kit.append(el('div','at-kicker','Avant de partir'),el('h3','at-title','Il vous manque un sac ?'),disclosure(),
      offer('HEAD Base Backpack 17 L','Pour emporter une raquette et quelques affaires, vérifiez les dimensions et la place disponible pour votre gourde. Si tout rentre déjà dans votre sac, gardez-le.','HEAD Base Backpack 17L padel'));
-   checklist.after(kit);
-   checklist.addEventListener('change',()=>update(true));
-   $('[data-checklist-reset]').addEventListener('click',()=>queueMicrotask(()=>update(true)));update(false);
+   $('main .affiliate-disclosure').after(kit);
  }
  function timer(){
    const box=feature('minuteur','Échauffement guidé · 10 min','#guide-section-2',true);
